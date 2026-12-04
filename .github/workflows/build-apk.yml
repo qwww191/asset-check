@@ -1,0 +1,102 @@
+# บิลด์ APK บน GitHub Actions โดยไม่ต้องมี JDK / Android SDK ในเครื่องตัวเอง
+# ทำงานทุกครั้งที่ push เข้า branch ด้านล่าง หรือกด Run workflow เองในแท็บ Actions
+# เมื่อเสร็จ ไฟล์ app-expense.apk จะอยู่ในหน้า Releases ของ repo ใต้แท็ก expense-apk
+# (เป็น pre-release อันเดียวที่ถูกแทนที่ทุกครั้งที่บิลด์ผ่าน ดาวน์โหลดลงมือถือได้ตรงๆ)
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, expense-apk]
+  workflow_dispatch:
+
+env:
+  RELEASE_TAG: expense-apk
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    name: TypeScript check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npx expo install --check || npx expo install --fix
+
+      - name: Show installed versions
+        run: npm ls --depth=0 || true
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+  build:
+    name: Release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 17
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npx expo install --check || npx expo install --fix
+
+      - name: Generate android project
+        run: npx expo prebuild --platform android --clean
+        env:
+          EXPO_NO_GIT_STATUS: '1'
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a --no-daemon
+
+      - name: Copy APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk app-expense.apk
+
+      - name: Inspect APK (package name and supported Android levels)
+        run: |
+          ls -lh app-expense.apk
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)aapt2"
+          "$AAPT2" dump badging app-expense.apk | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-permission|native-code|application-label):" || true
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: app-expense
+          path: app-expense.apk
+          if-no-files-found: error
+
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$RELEASE_TAG" app-expense.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --latest=false \
+            --title "จดรายจ่าย APK (build $GITHUB_RUN_NUMBER)" \
+            --notes "app-expense.apk สำหรับติดตั้งบน Android บิลด์จาก commit $GITHUB_SHA"

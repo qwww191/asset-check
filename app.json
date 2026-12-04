@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "จดรายจ่าย",
+    "slug": "expense-tracker-th",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "expensetracker",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F3F5F4",
+    "platforms": ["android", "ios"],
+    "android": {
+      "package": "com.personal.expensetracker",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B6E5B",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.CAMERA"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "ios": {
+      "bundleIdentifier": "com.personal.expensetracker",
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "แอปขอเข้าถึงรูปภาพเพื่อให้คุณเลือกรูปสลิปมาบันทึกรายจ่าย",
+          "cameraPermission": "แอปขอใช้กล้องเพื่อถ่ายรูปสลิปมาบันทึกรายจ่าย",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B6E5B",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ]
+    ]
+  }
+}
