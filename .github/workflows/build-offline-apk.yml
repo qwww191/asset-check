@@ -122,6 +122,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
       - name: Fetch the emulator build
@@ -141,6 +143,11 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: sh scripts/emulator-smoke.sh
+      - name: Attach the screenshots to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ls shot-*.png && gh release upload "$RELEASE_TAG" shot-*.png --clobber --repo "$GITHUB_REPOSITORY" || true
       - uses: actions/upload-artifact@v6
         if: always()
         with:

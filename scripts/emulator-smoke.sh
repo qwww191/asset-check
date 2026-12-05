@@ -12,9 +12,15 @@ B=$(grep -o 'text="ดูข้อมูลตัวอย่างก่อน"
 if [ -n "$B" ]; then
   set -- $(echo "$B" | tr -c '0-9' ' ')
   adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
-  sleep 8
-  adb exec-out screencap -p > shot-2-home.png
+else
+  adb shell input tap 540 2064   # where that button sits on a 1080 x 2400 screen, if the page is not in the UI dump
 fi
+sleep 8
+adb exec-out screencap -p > shot-2-after-tap.png
 adb shell pidof "$PKG" > pid.txt || echo "app is not running" > pid.txt
 adb logcat -d -t 400 '*:E' chromium:V ReactNativeJS:V > logcat.txt 2>&1 || true
+set +x
+echo "--- running: $(cat pid.txt)"
+echo "--- texts on the first screen:"; grep -o 'text="[^"]\{1,60\}"' ui.xml 2>/dev/null | head -n 30
+echo "--- page and app messages:"; grep -iE "chromium|ReactNativeJS|FATAL" logcat.txt | tail -n 25
 exit 0
