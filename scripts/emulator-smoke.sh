@@ -3,7 +3,8 @@
 #   1. the app opens and its slip reader reads a drawn slip (the SELFTEST line the emulator build shows),
 #   2. a picture shared to the app while it is open lands in the add form and its amount is read,
 #   3. the same when the share is what starts the app,
-#   4. the gallery button opens the phone's photo picker and several pictures picked there all arrive.
+#   4. the gallery button opens the phone's photo picker and several pictures picked there all arrive,
+#   5. a share that Android repeats after restarting the app is not attached a second time.
 # Screenshots (shot-*.png) are attached to the release by the workflow. The script never fails the job.
 set -x
 PKG=com.personal.expensetracker.offline
@@ -133,6 +134,21 @@ else
   PICK="not run: the gallery button could not be reached"
 fi
 
+# 5. Android hands a share over again when it restarts an app that a share had started: the repeat must not attach
+#    the slip a second time, while sharing the same slip again with the app open must still work
+AGAIN="not run"
+if [ -n "$B" ]; then
+  adb shell am force-stop "$PKG"
+  sleep 2
+  share "$B"
+  sleep 45
+  shot shot-8-repeated-share.png
+  REPEAT=$(slips_seen); cp ui.xml ui-repeat.xml
+  share "$B"
+  if wait_for 'text="500"|อ่านยอดได้ ฿500' 24; then LATER=1; else LATER=0; fi
+  if [ "$REPEAT" -eq 0 ] && [ "$LATER" -eq 1 ]; then AGAIN="ok: the repeat at start attached nothing, the same slip shared with the app open was attached"; else AGAIN="FAILED: slips after the repeat at start=$REPEAT (want 0), attached when shared again while open=$LATER (want 1)"; fi
+fi
+
 adb shell pidof "$PKG" > pid.txt || echo "app is not running" > pid.txt
 adb logcat -d -t 600 '*:E' chromium:V ReactNativeJS:V > logcat.txt 2>&1 || true
 set +x
@@ -141,11 +157,13 @@ echo "--- slip reader self-check: $SELF"
 echo "--- share while open: $WARM"
 echo "--- share at start: $COLD"
 echo "--- photo picker: $PICK"
+echo "--- repeated share: $AGAIN"
 echo "--- media ids: a=$A b=$B"
 echo "--- texts on the home screen:"; grep -o 'text="[^"]\{1,60\}"' ui-home.xml 2>/dev/null | head -n 12
 echo "--- texts after the share while open:"; grep -o 'text="[^"]\{1,70\}"' ui-warm.xml 2>/dev/null | head -n 40
 echo "--- texts after the share at start:"; grep -o 'text="[^"]\{1,70\}"' ui-cold.xml 2>/dev/null | head -n 40
 echo "--- photo picker nodes:"; grep -o '<node[^>]*>' ui-picker.xml 2>/dev/null | grep -oE '(text|resource-id|content-desc)="[^"]{1,80}"' | sort | uniq -c | sort -rn | head -n 40
 echo "--- texts after the picker:"; grep -o 'text="[^"]\{1,70\}"' ui-after-picker.xml 2>/dev/null | head -n 40
+echo "--- texts after the repeated share at start:"; grep -o 'text="[^"]\{1,70\}"' ui-repeat.xml 2>/dev/null | head -n 14
 echo "--- page and app messages:"; grep -iE "chromium|ReactNativeJS|FATAL|AndroidRuntime" logcat.txt | tail -n 30
 exit 0
