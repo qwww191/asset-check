@@ -10,7 +10,12 @@ PKG=com.personal.expensetracker.offline
 HERE=$(dirname "$0")
 MEDIA=content://media/external/images/media
 
-dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true; }
+pull_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true; }
+# what is on screen, as ui.xml; a system "isn't responding" dialog (a slow emulator shows them) is sent away first
+dump() {
+  pull_ui
+  if grep -q "isn't responding" ui.xml 2>/dev/null; then tap 'text="Wait"'; sleep 3; pull_ui; fi
+}
 nodes() { grep -o '<node[^>]*>' ui.xml 2>/dev/null; }
 # centre of the Nth (default first) node whose attributes match the pattern: "x y", empty when there is none
 centre() {
@@ -23,6 +28,8 @@ shot() { adb exec-out screencap -p > "$1"; }
 media_id() { adb shell content query --uri "$MEDIA" --projection _id:_display_name 2>/dev/null | grep "$1" | grep -o '_id=[0-9]*' | head -n 1 | cut -d= -f2; }
 share() { adb shell am start -n "$PKG/.MainActivity" -a android.intent.action.SEND -t image/png -d "$MEDIA/$1" --eu android.intent.extra.STREAM "$MEDIA/$1" --grant-read-uri-permission; }
 
+sleep 20   # let the freshly booted system settle
+adb shell input keyevent 82
 adb install -r app-emulator.apk
 adb push "$HERE/test-slip-a.png" /sdcard/Pictures/jod-slip-a.png
 adb push "$HERE/test-slip-b.png" /sdcard/Pictures/jod-slip-b.png
