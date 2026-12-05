@@ -23,7 +23,8 @@ const ASK_PAGE_TO_GO_BACK =
   "window.ReactNativeWebView.postMessage(JSON.stringify({type:'back',handled:!!(window.jodBack&&window.jodBack())}));true;";
 
 export default function App() {
-  const web = useRef<WebView>(null);
+  // WebView's own props type needs an explicit (empty) extra-props argument to resolve under strict TypeScript
+  const web = useRef<WebView<{}>>(null);
   const [frame, setFrame] = useState('#F3F5F4');
 
   useEffect(() => {
@@ -77,7 +78,7 @@ export default function App() {
       <SafeAreaView style={[styles.fill, { backgroundColor: frame }]} edges={['top', 'bottom']}>
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={styles.fill} behavior="padding">
-          <WebView
+          <WebView<{}>
             ref={web}
             style={[styles.fill, { backgroundColor: frame }]}
             source={{ uri: PAGE }}
