@@ -1,0 +1,48 @@
+# Re-runs only the emulator check against the emulator build of an earlier run, to work on scripts/emulator-smoke.sh
+# without rebuilding the app. BUILD_RUN is the run of "Build offline APK" whose app-emulator artifact is used.
+name: Emulator check only
+
+on:
+  push:
+    branches: [expense-offline-emu]
+
+env:
+  BUILD_RUN: "47489321441"
+  RELEASE_TAG: expense-offline-apk
+
+concurrency:
+  group: emulator-only
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Emulator only
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch the emulator build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name app-emulator
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: sh scripts/emulator-smoke.sh
+      - name: Attach the screenshots to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ls shot-*.png && gh release upload "$RELEASE_TAG" shot-*.png --clobber --repo "$GITHUB_REPOSITORY" || true

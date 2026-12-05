@@ -65,14 +65,24 @@ fi
 
 # 4. the gallery button: the phone's photo picker, two pictures picked at once
 PICK="not run"
-N=0
-while [ "$N" -lt 4 ]; do
+GALLERY='เลือกรูปสลิปจากแกลเลอรี|text="เลือกรูปเพิ่ม"|text="เลือกจากแกลเลอรี"'
+on_screen() { P=$(centre "$GALLERY"); Y=$(echo "$P" | awk '{print $2}'); [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 1900 ]; }
+N=0; HOW=""
+while [ "$N" -lt 9 ]; do
   dump
-  P=$(centre 'เลือกรูปสลิปจากแกลเลอรี|text="เลือกรูปเพิ่ม"|text="เลือกจากแกลเลอรี"')
-  Y=$(echo "$P" | awk '{print $2}')
-  if [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 2150 ]; then break; fi
-  adb shell input swipe 540 1700 540 900 400; sleep 2; N=$((N + 1)); P=""
+  if on_screen; then break; fi
+  P=""
+  case "$N" in
+    0|1|2) HOW="swipe"; adb shell input swipe 540 1500 540 500 700 ;;
+    3) HOW="page down"; adb shell input tap 540 300; adb shell input keyevent 93; adb shell input keyevent 93 ;;
+    *) HOW="tab keys"; for K in 1 2 3 4 5 6; do adb shell input keyevent 61; done ;;
+  esac
+  sleep 2
+  [ "$N" -eq 0 ] && shot shot-5a-after-first-swipe.png
+  N=$((N + 1))
 done
+echo "gallery button: found at '$P' after $N moves (last move: $HOW)"
+nodes | grep -E "$GALLERY" | head -n 3
 # highest slip number on screen (the remove button of slip N says so), looking at the whole form
 slips_seen() {
   MAX=0
@@ -93,10 +103,13 @@ if [ -n "$P" ]; then
   THUMB='resource-id="[^"]*icon_thumbnail"'
   COUNT=$(nodes | grep -cE "$THUMB")
   if [ "$COUNT" -eq 0 ]; then THUMB='content-desc="[^"]*taken[^"]*"'; COUNT=$(nodes | grep -cE "$THUMB"); fi
-  tap "$THUMB" 1; sleep 2
-  dump; tap "$THUMB" 2; sleep 2
-  dump; shot shot-6-two-picked.png
-  tap 'resource-id="[^"]*button_add[^"]*"|text="(Add|ADD|Done)[^"]*"' || true
+  echo "picker: $COUNT thumbnails by '$THUMB'"
+  nodes | grep -E "$THUMB" | head -n 3
+  tap "$THUMB" 1 || adb shell input tap 180 900; sleep 2
+  dump; tap "$THUMB" 2 || adb shell input tap 540 900; sleep 2
+  dump; cp ui.xml ui-picked.xml; shot shot-6-two-picked.png
+  nodes | grep -iE 'text="[^"]*(add|done|select)[^"]*"' | head -n 5
+  tap 'resource-id="[^"]*button_add[^"]*"|text="(Add|ADD|Done)[^"]*"' || adb shell input tap 900 2270
   sleep 50
   shot shot-7-after-picker.png
   AFTER=$(slips_seen)
