@@ -4,7 +4,7 @@ set -x
 PKG=com.personal.expensetracker.offline
 adb install -r app-emulator.apk
 adb shell am start -n "$PKG/.MainActivity"
-sleep 35
+sleep 75   # the emulator build reads a test slip on start and shows the outcome on screen
 adb exec-out screencap -p > shot-1-first-screen.png
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
@@ -21,6 +21,7 @@ adb shell pidof "$PKG" > pid.txt || echo "app is not running" > pid.txt
 adb logcat -d -t 400 '*:E' chromium:V ReactNativeJS:V > logcat.txt 2>&1 || true
 set +x
 echo "--- running: $(cat pid.txt)"
+echo "--- slip reader self-check: $(grep -o 'text="SELFTEST[^"]*"' ui.xml 2>/dev/null | head -n 1)"
 echo "--- texts on the first screen:"; grep -o 'text="[^"]\{1,60\}"' ui.xml 2>/dev/null | head -n 30
 echo "--- page and app messages:"; grep -iE "chromium|ReactNativeJS|FATAL" logcat.txt | tail -n 25
 exit 0

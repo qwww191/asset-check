@@ -87,7 +87,7 @@ jobs:
           "$AAPT2" dump badging app-expense-offline.apk | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-permission|native-code|application-label):" || true
           unzip -l app-expense-offline.apk | grep "assets/www/" | awk '{print $1, $4}'
           unzip -l app-expense-offline.apk | grep -q "assets/www/index.html"
-          unzip -l app-expense-offline.apk | grep -q "assets/www/vendor/tesseract/eng.traineddata"
+          unzip -l app-expense-offline.apk | grep -q "assets/www/vendor/tesseract/pack-model.js"
       - uses: actions/upload-artifact@v6
         with:
           name: app-expense-offline
@@ -108,6 +108,9 @@ jobs:
       - name: Build the same app for the emulator check (x86_64)
         working-directory: android
         run: |
+          # this copy reads a test slip when it starts and shows the outcome, so the emulator run checks the slip reader
+          sed -i "s/window.JOD_APP = { vendor: 'vendor\/' };/window.JOD_APP = { vendor: 'vendor\/', selftest: true };/" app/src/main/assets/www/index.html
+          grep -q "selftest: true" app/src/main/assets/www/index.html
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ../app-emulator.apk
       - uses: actions/upload-artifact@v6

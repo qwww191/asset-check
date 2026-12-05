@@ -27,10 +27,15 @@ fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
 copy(path.join(web, 'logo.jpg'), path.join(out, 'logo.jpg'));
-copy(path.join(web, 'boot-worker.js'), path.join(out, 'vendor/tesseract/boot-worker.js'));
-copy(path.join(web, 'eng.traineddata'), path.join(out, 'vendor/tesseract/eng.traineddata'));
-for (const name of ['tesseract.min.js', 'worker.min.js']) copy(path.join(mods, 'tesseract.js/dist', name), path.join(out, 'vendor/tesseract', name));
-for (const name of ['tesseract-core-simd-lstm.wasm.js', 'tesseract-core-lstm.wasm.js']) copy(path.join(mods, 'tesseract.js-core', name), path.join(out, 'vendor/tesseract', name));
+copy(path.join(mods, 'tesseract.js/dist/tesseract.min.js'), path.join(out, 'vendor/tesseract/tesseract.min.js'));
+// The slip reader's worker, engine core and model go in as script files that set one string each: Android does not
+// let a worker load local files, so the page reads them with script tags and builds the worker from the strings.
+const pack = (name, key, text) => fs.writeFileSync(path.join(out, 'vendor/tesseract', name), `window.JOD_PACK=window.JOD_PACK||{};window.JOD_PACK.${key}=${JSON.stringify(text)};\n`);
+const text = (file) => { if (!fs.existsSync(file)) throw new Error(`missing ${file}`); return fs.readFileSync(file, 'utf8'); };
+pack('pack-worker.js', 'worker', text(path.join(mods, 'tesseract.js/dist/worker.min.js')));
+pack('pack-core-simd.js', 'core', text(path.join(mods, 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js')));
+pack('pack-core.js', 'core', text(path.join(mods, 'tesseract.js-core/tesseract-core-lstm.wasm.js')));
+pack('pack-model.js', 'model', fs.readFileSync(path.join(web, 'eng.traineddata')).toString('base64'));
 copy(path.join(mods, 'ionicons/dist/css/ionicons.min.css'), path.join(out, 'vendor/ionicons/css/ionicons.min.css'));
 copy(path.join(mods, 'ionicons/dist/fonts'), path.join(out, 'vendor/ionicons/fonts'));
 

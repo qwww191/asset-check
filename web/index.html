@@ -1235,6 +1235,50 @@ async function buildWorkerUrl(channelName) {
   const code = `(${workerBootstrap.toString()})(${JSON.stringify(ENGINE_WORKER_SRC)}, ${JSON.stringify(channelName)});`;
   return URL.createObjectURL(new Blob(['self.__MODEL_B64="', b64, '";\n', code], { type: 'text/javascript' }));
 }
+/* Packaged app. The page is a local file there, and Android does not let a worker load local files, so the worker is
+   built as one blob: the model (base64), the engine core, a small shim and the engine's worker script. The three big
+   parts come from script files beside the page, which load like any other script. */
+const loadLocalScript = (src) => new Promise((resolve, reject) => {
+  const tag = document.createElement('script');
+  tag.src = src;
+  tag.onload = () => resolve();
+  tag.onerror = () => reject(new Error(`โหลดไฟล์ ${src.split('/').pop()} ในแอปไม่ได้`));
+  document.head.appendChild(tag);
+});
+function simdSupported() {
+  try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { return false; }
+}
+function appWorkerShim(channelName) {
+  // the engine core is already loaded (its code sits above this), so the worker's own request for it is dropped
+  var realImport = self.importScripts.bind(self);
+  self.importScripts = function () {
+    var rest = Array.prototype.filter.call(arguments, function (u) { return !/tesseract-core/.test(String(u)); });
+    if (rest.length) realImport.apply(self, rest);
+  };
+  var realFetch = self.fetch ? self.fetch.bind(self) : null;
+  self.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/eng\.traineddata/.test(url)) {
+      var bin = atob(self.__MODEL_B64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return Promise.resolve(new Response(bytes, { status: 200, headers: { 'content-type': 'application/octet-stream' } }));
+    }
+    return realFetch ? realFetch(input, init) : Promise.reject(new TypeError('no network in the app'));
+  };
+  try { var ch = new BroadcastChannel(channelName); ch.postMessage({ ok: typeof self.TesseractCoreWASM !== 'undefined', error: 'engine core missing' }); ch.close(); } catch (e) { /* no channel */ }
+}
+async function buildAppWorkerUrl(channelName) {
+  const dir = `${APP.vendor}tesseract/`;
+  await loadLocalScript(`${dir}pack-worker.js`);
+  await loadLocalScript(`${dir}${simdSupported() ? 'pack-core-simd.js' : 'pack-core.js'}`);
+  await loadLocalScript(`${dir}pack-model.js`);
+  const pack = window.JOD_PACK || {};
+  if (!pack.worker || !pack.core || !pack.model) throw new Error('ไฟล์ตัวอ่านในแอปไม่ครบ');
+  const shim = `\n;(${appWorkerShim.toString()})(${JSON.stringify(channelName)});\n`;
+  const url = URL.createObjectURL(new Blob(['self.__MODEL_B64="', pack.model, '";\n', pack.core, shim, pack.worker], { type: 'text/javascript' }));
+  window.JOD_PACK = null;   // the worker holds its own copy now
+  return url;
+}
 function startEngine() {
   if (engine.promise) return engine.promise;
   engine.state = 'loading';
@@ -1242,13 +1286,6 @@ function startEngine() {
   engine.promise = (async () => {
     await withTimeout(loadEngineScript(), 30000, 'โหลดสคริปต์ตัวอ่านนานเกินไป');
     if (!(await wasmAllowed())) throw new Error('หน้านี้รัน WebAssembly ไม่ได้');
-    if (APP) {   // packaged app: worker, engine core and model are files beside the page (the worker reads them itself)
-      const dir = new URL(`${APP.vendor}tesseract`, document.baseURI).href;
-      const local = await withTimeout(window.Tesseract.createWorker('eng', 1, { workerPath: `${dir}/boot-worker.js`, workerBlobURL: false, corePath: dir, langPath: dir, gzip: false, cacheMethod: 'none', errorHandler: () => {} }), 60000, 'เตรียมตัวอ่านนานเกินไป');
-      engine.worker = local;
-      engine.state = 'ready';
-      return local;
-    }
     const channelName = `slip-reader-${Math.random().toString(36).slice(2)}`;
     const bootFailed = new Promise((_, reject) => {
       try {
@@ -1257,9 +1294,9 @@ function startEngine() {
       } catch (e) { /* no channel: the timeout below still ends the wait */ }
     });
     bootFailed.catch(() => {});
-    const workerUrl = await withTimeout(buildWorkerUrl(channelName), 60000, 'โหลดไฟล์โมเดลตัวอ่านนานเกินไป');
+    const workerUrl = await withTimeout(APP ? buildAppWorkerUrl(channelName) : buildWorkerUrl(channelName), 60000, 'โหลดไฟล์โมเดลตัวอ่านนานเกินไป');
     // MODEL_ADDRESS is never requested: the worker answers the engine's request for eng.traineddata from memory
-    const created = window.Tesseract.createWorker('eng', 1, { workerPath: workerUrl, workerBlobURL: false, langPath: MODEL_ADDRESS, gzip: false, cacheMethod: 'none', errorHandler: () => {} });
+    const created = window.Tesseract.createWorker('eng', 1, { workerPath: workerUrl, workerBlobURL: false, corePath: APP ? `${MODEL_ADDRESS}/core` : undefined, langPath: MODEL_ADDRESS, gzip: false, cacheMethod: 'none', errorHandler: () => {} });
     const worker = await withTimeout(Promise.race([created, bootFailed]), 60000, 'เตรียมตัวอ่านนานเกินไป');
     engine.worker = worker;
     engine.state = 'ready';
@@ -1267,8 +1304,8 @@ function startEngine() {
   })().catch((e) => {
     engine.state = 'failed';
     engine.promise = null;
-    engine.error = String((e && e.message) || e || 'ไม่ทราบสาเหตุ').slice(0, 160);
-    throw e;
+    engine.error = String((e && (e.message || e.type)) || (typeof e === 'string' && e) || 'ตัวทำงานเบื้องหลังของตัวอ่านเริ่มไม่ได้').slice(0, 160);
+    throw e || new Error(engine.error);
   });
   return engine.promise;
 }
@@ -1318,7 +1355,7 @@ function syncAmount(f) {
   f.amountText = String(total);
   f.autoAmount = total;
 }
-const SLIP_STATE = { queued: 'รออ่านยอด', reading: 'กำลังอ่านยอด', done: 'อ่านยอดแล้ว', manual: 'ใส่ยอดเอง', none: 'อ่านยอดไม่ได้ ใส่เองได้', failed: 'ยังอ่านไม่ได้ ใส่เองได้', idle: 'ยังไม่ได้อ่านยอด', empty: 'ยังไม่มียอด', saved: '' };
+const SLIP_STATE = { queued: 'รออ่านยอด', reading: 'กำลังอ่านยอด', done: 'อ่านยอดแล้ว', manual: 'ใส่ยอดเอง', none: 'อ่านยอดไม่ได้', failed: 'ยังอ่านไม่ได้', idle: 'ยังไม่ได้อ่านยอด', empty: 'ยังไม่มียอด', saved: '' };
 const slipStateText = (x) => (x.status === 'done' && x.engine === 'claude' ? 'Claude อ่านให้' : SLIP_STATE[x.status] || '');
 function slipCandsHtml(x, scope) {
   if (x.candidates.length < 2) return '';
@@ -1329,7 +1366,7 @@ function slipRowHtml(x, i, scope) {
   return `<div class="slip-row">
     <button type="button" class="slip-thumb" data-act="view-slip" data-scope="${scope}" data-id="${x.id}" aria-label="ดูรูปสลิปที่ ${i + 1} ขนาดใหญ่"><img src="${esc(x.url)}" alt=""></button>
     <div class="slip-main">
-      <div class="slip-top"><label for="${scope}-slip-${x.id}">ยอดของสลิป ${i + 1}</label><span id="${scope}-slip-state-${x.id}">${slipStateText(x)}</span></div>
+      <div class="slip-top"><label for="${scope}-slip-${x.id}">สลิป ${i + 1}</label><span id="${scope}-slip-state-${x.id}">${slipStateText(x)}</span></div>
       <div class="slip-amount"><span aria-hidden="true">฿</span><input id="${scope}-slip-${x.id}" class="num" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="12" value="${esc(x.amountText)}" data-sfield="amount" data-scope="${scope}" data-id="${x.id}"></div>
       <div id="${scope}-slip-cands-${x.id}" class="slip-main">${slipCandsHtml(x, scope)}</div>
       ${retry}
@@ -1424,7 +1461,7 @@ async function runSlipQueue(scope) {
       x.status = 'reading';
       rerenderFormKeepFocus(scope);
       let r = null, error = null;
-      try { r = await readOffline(x.url); } catch (e) { error = e || new Error('ไม่ทราบสาเหตุ'); }
+      try { r = await readOffline(x.url); } catch (e) { error = e || new Error(engine.error || 'ไม่ทราบสาเหตุ'); }
       if (formOf(scope) !== f) return;
       const current = f.slips.includes(x) && x.job === job;
       if (error) {
@@ -2017,6 +2054,24 @@ window.jodBack = () => {
   return false;
 };
 window.jodNotify = (text, tone) => toast(String(text), tone || 'error');
+
+if (APP && APP.selftest) {
+  (async () => {
+    const c = document.createElement('canvas'); c.width = 720; c.height = 1100;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 720, 1100); g.fillStyle = '#111';
+    g.font = 'bold 44px sans-serif'; g.fillText('Transfer completed', 60, 140);
+    g.font = '36px sans-serif'; g.fillText('05 Dec 2026 10:15', 60, 220); g.fillText('Amount', 60, 420);
+    g.font = 'bold 64px sans-serif'; g.fillText('1,234.00', 60, 510);
+    g.font = '36px sans-serif'; g.fillText('Fee 0.00', 60, 620);
+    let out;
+    try { const r = await readOffline(c.toDataURL('image/jpeg', 0.8)); out = `read ${r.amount}`; } catch (e) { out = `failed: ${(e && (e.message || e.type)) || e} | ${engine.error}`; }
+    const box = document.createElement('div');
+    box.textContent = `SELFTEST ${out}`;
+    box.style.cssText = 'position:fixed;left:0;right:0;top:45%;z-index:99;padding:14px;background:#fff;color:#000;font:16px sans-serif;text-align:center';
+    document.body.appendChild(box);
+  })();
+}
 
 reparseQuick();
 render();
