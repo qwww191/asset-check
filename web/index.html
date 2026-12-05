@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จดรายจ่าย ตัวอย่างเว็บแอป</title>
+<link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAwADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzBVzV+w083c/l/MOCeBk1HBAGCkHJI5GMY/xrodFhNvI11tyI0YkHuAM/jx2rGtW5Ub0KXM9djOl0G7ikVBEZQ67keP5gy+oNJFolxK7JsCBBud2OFQe/6V2dtqekmGNZ7/bLcgkSygxK/HOOMAZI9PzouZ9Nis2FpO29CriWCNpF3HKqScYIzn2zznNcH1isnZxf3Hb7Cja/Mjg9S002N15B3HgHkc8+1Z0ibWOAcds9cV2Wr2AylzLeK0pVDlASAMZ4Pc9K5a+jHmuIgQuepGMCu2hW50cdejyN2LtkgJGR+QrqdO0yS7SMRM6jO4OoyAR65461y+hWzX90Y3nSBGU43n/WHsp9jW7qetS6c0UKq0CPuM8cWQRjjbkdveuXEQnOXLDc3o1oQTudFpWk+DpJo7y2RZ7+MkolxdYRZAeuw8EZzx7dKTVNP8OW73lxdBbeWUKWS2nby5JB1cr0UAnhcdzWa2nrceCl1Ke1s0WdStqssOWIJ4dQOd2Rx7ZPPSn6TLbXHhuCCW1t5YbMC5vZI0w2Sx2pIByQmMnHB49DXV9i7OT2nWxR1K1a3Pk7zKWO5pD93n0xxXOXsYikYHa208Hsff6V08WoWo1VY3guItLkDOguIsJu6jZ7e317Vj6xDFbRCYXSS3UsjHYrB/LXsSema5KCnCfKzsqVYVIKS3M3TnhEgEw37iAFBx36k1cgutMuvEipqChbMu8fl5xGDtIUkDtux1rCjl2du+c96ustvNpF1NNbxKcqquow24nJyc+gNd0oqMub5HJGXNHl7HQ6t40uvEGrWttAvladZ7UNsjjY5AxnjjjtWvZeNNO8L30rR4uLSZwJExnBxgkdiSOvsPrXmyStCNtrLt45GM//AKqlWK2+ysZPNkuC3BY/KF7++abp6oy1cuY2dVn0y11hZ9PAjRUDvEH3ICSSQByPukdO9UNUeKS4ZYA6wj+9xu7/AJUllbW0WltO0QmZZdp8wHCgjjAz9arzyo5BQvyo37sfe74x2ojFOWnTQ1k7R9dT/9k=">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.6.1/css/ionicons.min.css">
+<style>
+:root{ /* layout: one phone-width column; summary first, lists below, the main action pinned above the bottom tabs */
+  --bg:#F3F5F4; --card:#FFFFFF; --ink:#17211F; --ink2:#3D4A47; --muted:#66736F; --faint:#98A39F; --line:#E1E6E4; --track:#E8ECEA;
+  --primary:#0B6E5B; --primary-soft:#E2F0EC; --warn:#FBB315; --warn-ink:#8A5A00; --warn-soft:#FFF4D6;
+  --danger:#DC3C3D; --danger-ink:#B3261E; --danger-soft:#FDECEC; --info-ink:#1B4F91; --info-soft:#EAF1FB;
+  --ok:#0A6756; --ok-soft:#E2F0EC;
+  --font-body:system-ui,-apple-system,"Noto Sans Thai","Leelawadee UI",Thonburi,Loma,sans-serif; --font-display:var(--font-body);
+  color-scheme:light }
+/* themes: the page tint, the action colour and the main button change; status colours (--ok, --warn, --danger),
+   category colours and charts stay the same in every theme. Each pastel theme pairs a soft fill with a dark label
+   and a deeper outline, so text keeps at least 4.5:1 and the button edge at least 3:1 on the page.
+   --g1..3 are the soft colour clouds behind the glass surfaces: each is light enough that --muted and --primary
+   text still reach 4.5:1 when it lies directly on a cloud. --veil is the page colour at 86% for the full-screen sheet. */
+:root,[data-theme="mint"]{--bg:#F3F5F4;--frame:#E4E9E7;--line:#E1E6E4;--track:#E8ECEA;--muted:#535D5A;--primary:#0A6756;--primary-soft:#E2F0EC;--btn:#0A6756;--btn-ink:#FFFFFF;--btn-line:#0A6756;--btn-drop:none;--a1:#0B6E5B;--a2:#9ED3C6;--a3:#FBB315;--g1:#C0E2DA;--g2:#FCD67F;--g3:#CBDCF6;--veil:rgba(243,245,244,.86);--band:none}
+[data-theme="sky"]{--bg:#E6F4FD;--frame:#D3E9F8;--line:#CBE1F1;--track:#D6E9F6;--muted:#4C5D6A;--primary:#0A5F92;--primary-soft:#CFE9FA;--btn:#8ED0F5;--btn-ink:#0A2F47;--btn-line:#2B7FB6;--btn-drop:0 3px 0 #2B7FB6;--a1:#8ED0F5;--a2:#F2777B;--a3:#F9D65C;--g1:#B8E0F8;--g2:#FBD0D1;--g3:#FBE495;--veil:rgba(230,244,253,.86);--band:flex}
+[data-theme="butter"]{--bg:#FFF7D6;--frame:#F7EBBD;--line:#EFE2AE;--track:#F6EBC0;--muted:#625B41;--primary:#80510A;--primary-soft:#FFEBA3;--btn:#FFDA6B;--btn-ink:#3F2C00;--btn-line:#A87B00;--btn-drop:0 3px 0 #A87B00;--a1:#FFDA6B;--a2:#F7A1BA;--a3:#F2777B;--g1:#FFDC89;--g2:#FBCFDB;--g3:#FBD0D1;--veil:rgba(255,247,214,.86);--band:flex}
+[data-theme="milk"]{--bg:#FFEEF4;--frame:#FADCE7;--line:#F3D0DD;--track:#F9DFE8;--muted:#68565F;--primary:#A6295C;--primary-soft:#FFD9E6;--btn:#FBAAC6;--btn-ink:#4D0F2A;--btn-line:#CF4F86;--btn-drop:0 3px 0 #CF4F86;--a1:#FBAAC6;--a2:#F2777B;--a3:#F9D65C;--g1:#FACFDF;--g2:#FBD0D1;--g3:#FBE495;--veil:rgba(255,238,244,.86);--band:flex}
+[data-theme="peach"]{--bg:#FFF0E1;--frame:#F9E0C8;--line:#F2D6BB;--track:#F8E3CE;--muted:#665947;--primary:#295AA3;--primary-soft:#DCE8FB;--btn:#FFB870;--btn-ink:#4A2205;--btn-line:#C96A16;--btn-drop:0 3px 0 #C96A16;--a1:#FFB870;--a2:#86AEEA;--a3:#F9D65C;--g1:#FFD2A8;--g2:#CBDCF6;--g3:#FBE495;--veil:rgba(255,240,225,.86);--band:flex}
+[data-theme="cream"]{--bg:#FFF9DE;--frame:#F8EEC4;--line:#F0E5B6;--track:#F7EDC6;--muted:#615B43;--primary:#A92D28;--primary-soft:#FFDFD9;--btn:#FF9C92;--btn-ink:#4F100C;--btn-line:#D24A41;--btn-drop:0 3px 0 #D24A41;--a1:#FF9C92;--a2:#FFE07A;--a3:#C99B6B;--g1:#FFCFCA;--g2:#FFE594;--g3:#EAD7C4;--veil:rgba(255,249,222,.86);--band:flex}
+[data-theme="berry"]{--bg:#FFEDEA;--frame:#FADAD5;--line:#F3CFC9;--track:#F9DEDA;--muted:#6A5654;--primary:#2B55A6;--primary-soft:#DDE6FA;--btn:#9DB9F2;--btn-ink:#0F2552;--btn-line:#4468BF;--btn-drop:0 3px 0 #4468BF;--a1:#F58B85;--a2:#9DB9F2;--a3:#F9D65C;--g1:#FBD0CD;--g2:#CDDBF8;--g3:#FBE495;--veil:rgba(255,237,234,.86);--band:flex}
+[data-theme="lemon"]{--bg:#E9F1FF;--frame:#D6E2F8;--line:#CDDAF2;--track:#D9E4F7;--muted:#505B70;--primary:#2452A0;--primary-soft:#D5E3FB;--btn:#FFE169;--btn-ink:#3D3000;--btn-line:#A58500;--btn-drop:0 3px 0 #A58500;--a1:#FFE169;--a2:#86AEEA;--a3:#F2777B;--g1:#FFE680;--g2:#CBDCF6;--g3:#FBD0D1;--veil:rgba(233,241,255,.86);--band:flex}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--frame);color:var(--ink);font:15px/1.55 var(--font-body);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--info-ink);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* app frame and the pieces every screen shares */
+.band{display:var(--band);height:6px;flex:none;position:relative;z-index:1}
+.band i{flex:6;background:var(--a1)} .band i + i{flex:1;background:var(--a2)} .band i + i + i{background:var(--a3)}
+.app{position:relative;max-width:460px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;z-index:1}
+.screen{display:flex;flex-direction:column;gap:14px;padding:16px 16px 24px;min-height:100%}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.head h1{font:700 24px/1.4 var(--font-display);margin:0;text-wrap:balance}
+.head p{margin:0;color:var(--muted);font-size:13px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h2{font:600 17px/1.5 var(--font-display);margin:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* the mark: a drop of water holding a baht sign. It takes the colours of the current theme. */
+.logo{display:block;flex:none}
+.logo-tile{fill:var(--btn);stroke:var(--btn-line);stroke-width:3}
+.logo-drop{fill:#fff}
+.logo-shine{fill:none;stroke:var(--g1);stroke-width:3.4;stroke-linecap:round}
+.logo-baht{fill:none;stroke:var(--primary);stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+/* movement only answers an action: a sheet rises, a message drops in, a pressed button sinks */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.sheet:not([hidden]),.welcome:not([hidden]){animation:rise .2s ease-out}
+.toast:not([hidden]){animation:drop .18s ease-out}
+.toast .link{margin-left:auto;flex:none;font-weight:600}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.cap{color:var(--muted);font-size:13px}
+.help{color:var(--muted);font-size:13px;margin:0}
+.icon{font-size:20px;line-height:1}
+.glyph{width:22px;height:22px;flex:none}
+.btn{min-height:52px;border:2px solid var(--btn-line);border-radius:14px;padding:0 20px;background:var(--btn);color:var(--btn-ink);box-shadow:var(--btn-drop);font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:active{opacity:.75}
+.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--danger-soft);color:var(--danger-ink);border-color:transparent;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--primary);border-color:transparent;box-shadow:none}
+.btn.small{min-height:44px;padding:0 14px;font-size:15px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;padding:6px 0;min-height:36px;color:var(--primary);font-weight:600}
+.icon-btn{width:44px;height:44px;border-radius:22px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.chip.on{background:var(--primary-soft);border-color:var(--primary);color:var(--ink);font-weight:600}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--track)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600}
+.notice{display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--info-soft);color:var(--info-ink)}
+.notice.success{background:var(--ok-soft);color:var(--ok)}
+.notice.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.notice.error{background:var(--danger-soft);color:var(--danger-ink)}
+.notice p{margin:0;flex:1}
+.notice .link{color:inherit;text-decoration:underline;padding:0;min-height:32px}
+.ico{width:38px;height:38px;border-radius:19px;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:none;background:var(--faint)}
+.ico .icon{font-size:19px}
+.ico.sm{width:30px;height:30px;border-radius:15px}
+.ico.sm .icon{font-size:16px}
+.row{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;text-align:left}
+.row:active{opacity:.6}
+.row-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub .icon{font-size:13px;vertical-align:-1px}
+.row-amt{font-weight:600;white-space:nowrap}
+.pos{color:var(--ok)}
+.divide > * + *{border-top:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field > label,.field > .label{color:var(--muted);font-size:13px}
+.input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px;font-size:16px}
+textarea.input{padding:14px 16px;line-height:1.6;resize:vertical}
+.input.date{width:auto;flex:1;min-width:150px;min-height:44px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 12px;color:var(--muted)}
+.empty b{color:var(--ink);font-size:17px}
+.actions{position:sticky;bottom:0;margin:auto -16px -24px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.toast{position:absolute;left:16px;right:16px;top:12px;z-index:40;box-shadow:0 6px 24px rgba(23,33,31,.18)}
+
+/* surfaces (Settings > surface). Solid = the flat surfaces above. The other two put translucent panels over three
+   soft colour clouds that stay put while the page scrolls:
+   - translucent ("clear"): no blur. Panels only ever lie over the clouds, so the pinned save bar and the full-screen
+     sheet take the page colour instead of letting sharp text show through.
+   - frosted ("on"): panels blur what is behind them, and the bottom bars float over the scrolling page.
+   - liquid: like frosted, but clearer, with a bright rim, and (where the browser can do it) each panel bends what is
+     behind it near its edges like a drop of water. The bending is added by script as an SVG displacement filter;
+     without it this mode is frosted glass with the rim. A few drops in the background give the edges something to bend. */
+.clouds{display:none;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.clouds i{position:absolute;border-radius:50%;filter:blur(38px)}
+.clouds i:nth-child(1){width:300px;height:300px;top:-70px;right:-90px;background:var(--g2)}
+.clouds i:nth-child(2){width:320px;height:320px;top:36%;left:-130px;background:var(--g1)}
+.clouds i:nth-child(3){width:280px;height:280px;bottom:-50px;right:-70px;background:var(--g3)}
+html:not([data-glass="off"]){--card:rgba(255,255,255,.58)}
+html:not([data-glass="off"]) .clouds{display:block}
+html:not([data-glass="off"]) .card{background:linear-gradient(140deg,rgba(255,255,255,.74),rgba(255,255,255,.46));border-color:rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(31,45,61,.07),inset 0 1px 0 rgba(255,255,255,.7)}
+html:not([data-glass="off"]) .tabs{background:rgba(255,255,255,.56);border-top-color:rgba(255,255,255,.8)}
+html:not([data-glass="off"]) .sheet-foot{background:rgba(255,255,255,.4);border-top-color:rgba(255,255,255,.8)}
+html:not([data-glass="off"]) .theme{background:var(--bg)}
+[data-glass="clear"]{--card:rgba(255,255,255,.5)}
+[data-glass="clear"] .card{background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.36))}
+[data-glass="clear"] .actions{background:linear-gradient(to bottom,transparent,var(--veil) 18px),linear-gradient(to bottom,transparent,var(--veil) 18px);border-top-color:transparent;padding-top:22px}
+[data-glass="clear"] .sheet{background:radial-gradient(circle at 105% -5%,var(--g2),transparent 250px),radial-gradient(circle at -15% 50%,var(--g1),transparent 270px),radial-gradient(circle at 105% 105%,var(--g3),transparent 240px),var(--bg)}
+.clouds b{display:none;position:absolute;border-radius:50%;background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.95) 0,rgba(255,255,255,.95) 7%,rgba(255,255,255,0) 10%),radial-gradient(circle,rgba(255,255,255,0) 50%,rgba(255,255,255,.62) 97%),var(--g1)}
+.clouds b:nth-of-type(3n+2){background-color:var(--g2)} .clouds b:nth-of-type(3n){background-color:var(--g3)}
+.clouds b:nth-of-type(1){width:58px;height:58px;top:9%;left:62%}
+.clouds b:nth-of-type(2){width:26px;height:26px;top:21%;left:86%}
+.clouds b:nth-of-type(3){width:40px;height:40px;top:33%;left:4%}
+.clouds b:nth-of-type(4){width:72px;height:72px;top:47%;left:74%}
+.clouds b:nth-of-type(5){width:22px;height:22px;top:58%;left:38%}
+.clouds b:nth-of-type(6){width:48px;height:48px;top:70%;left:10%}
+.clouds b:nth-of-type(7){width:34px;height:34px;top:81%;left:58%}
+.clouds b:nth-of-type(8){width:64px;height:64px;top:90%;left:80%}
+[data-glass="liquid"] .clouds b{display:block}
+[data-glass="liquid"]{--card:rgba(255,255,255,.5);--rim:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 1.5px 0 1px rgba(255,255,255,.55),inset -1px 0 1px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.28)}
+[data-glass="liquid"] .card{background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.32));border-color:rgba(255,255,255,.55);box-shadow:var(--rim),0 10px 28px rgba(31,45,61,.1);-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5)}
+[data-glass="liquid"] .tabs{position:absolute;left:12px;right:12px;bottom:10px;z-index:5;border:1px solid rgba(255,255,255,.6);border-radius:28px;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.86) 50%,rgba(255,255,255,.46) 100%);box-shadow:var(--rim),0 10px 26px rgba(31,45,61,.16);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
+[data-glass="liquid"] .screen{padding-bottom:104px}
+[data-glass="liquid"] .actions{bottom:80px;margin:auto -6px -24px;padding:10px;border:1px solid rgba(255,255,255,.6);border-radius:24px;background:rgba(255,255,255,.3);box-shadow:var(--rim),0 8px 22px rgba(31,45,61,.12);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+[data-glass="liquid"] .sheet{background:var(--veil);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+[data-glass="on"] .card{-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+[data-glass="on"] .actions{background:rgba(255,255,255,.56);border-top-color:rgba(255,255,255,.8)}
+[data-glass="on"] .actions,[data-glass="on"] .tabs{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+[data-glass="on"] .tabs{position:absolute;left:0;right:0;bottom:0;z-index:5}
+[data-glass="on"] .screen{padding-bottom:85px}
+[data-glass="on"] .actions{bottom:61px}
+[data-glass="on"] .sheet{background:var(--veil);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-glass="on"]{--card:rgba(255,255,255,.82)}
+  [data-glass="on"] .card{background:rgba(255,255,255,.84)}
+  [data-glass="on"] .actions,[data-glass="on"] .tabs{background:rgba(255,255,255,.9)}
+  [data-glass="on"] .sheet,[data-glass="liquid"] .sheet{background:var(--bg)}
+  [data-glass="liquid"] .card{background:rgba(255,255,255,.84)}
+  [data-glass="liquid"] .tabs,[data-glass="liquid"] .actions{background:rgba(255,255,255,.92)}
+}
+</style>
+
+<div class="app" id="app">
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lens-defs"></defs></svg>
+  <div class="band" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="toast" class="toast notice success" role="status" aria-live="polite" hidden></div>
+
+  <main class="main" id="main">
+
+    <style>
+    /* home: month summary with budget meter, category chart, latest items */
+    .summary .big{font:700 40px/1.3 var(--font-display)}
+    .pair{display:flex;gap:16px}
+    .pair > div{flex:1;display:flex;flex-direction:column;min-width:0}
+    .pair b{font-size:17px}
+    .meter{position:relative;height:22px;display:flex;align-items:center}
+    .meter .track{flex:1;height:12px;border-radius:6px;background:var(--track);overflow:hidden}
+    .meter .fill{height:12px;border-radius:6px;background:var(--ok)}
+    .meter .tick{position:absolute;top:0;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+    .meter-labels{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .state{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ok)}
+    .state.near{color:var(--warn-ink)} .state.over{color:var(--danger-ink)}
+    .legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+    .legend i{width:3px;height:14px;border-radius:2px;background:var(--ink)}
+    .donut{position:relative;display:flex;align-items:center;justify-content:center;padding:8px 0}
+    .donut-center{position:absolute;width:120px;text-align:center;display:flex;flex-direction:column}
+    .donut-center b{font-size:20px}
+    .bar-row{width:100%;border:0;background:transparent;text-align:left;padding:8px;border-radius:10px;display:flex;flex-direction:column;gap:6px;min-height:44px}
+    .bar-row.on{background:var(--bg)} .bar-row.dim{opacity:.45}
+    .bar-head{display:flex;align-items:center;gap:8px}
+    .bar-head .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bar-head .pct{color:var(--muted);font-size:13px}
+    .bar-head .amt{font-weight:600;min-width:84px;text-align:right}
+    .bar-track{height:8px;border-radius:4px;background:var(--track)}
+    .bar-fill{height:8px;border-radius:4px}
+    /* income against expense. Categorical slots 1 and 2 of the chart palette (validated as a pair, also for colour-blind
+       viewers); orange is under 3:1 on white, so every value is also printed and the table view lists them all. */
+    .viz{--series-1:#257DE0;--series-2:#F47230}
+    .viz .in{background:var(--series-1)} .viz .out{background:var(--series-2)}
+    .sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+    .cmp-rows{display:flex;flex-direction:column;gap:8px}
+    .cmp-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center}
+    .cmp-key{display:inline-flex;align-items:center;gap:6px}
+    .cmp-track{display:block;height:16px;border-left:1px solid var(--faint)}
+    .cmp-track i{display:block;height:16px;border-radius:0 4px 4px 0}
+    .cmp-row b{min-width:88px;text-align:right}
+    .cmp{position:relative;padding-left:34px}
+    .cmp-grid{position:absolute;left:34px;right:0;top:0;height:120px}
+    .cmp-grid span{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+    .cmp-grid i{position:absolute;right:100%;margin-right:6px;transform:translateY(-50%);font-style:normal;font-size:11px;line-height:1;color:var(--muted);white-space:nowrap}
+    .cmp-cols{position:relative;display:flex;gap:2px}
+    .cmp-col{flex:1;min-width:0;border:0;padding:0;background:transparent;border-radius:8px;display:flex;flex-direction:column;align-items:center}
+    .cmp-col.on{background:var(--primary-soft)}
+    .cmp-bars{height:120px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+    .cmp-bars i{display:block;width:14px;border-radius:4px 4px 0 0}
+    .cmp-m{min-height:26px;display:flex;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}
+    .cmp-col.on .cmp-m{color:var(--ink);font-weight:600}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:14px}
+    .cmp-table caption{text-align:left;color:var(--muted);font-size:13px;padding-bottom:6px}
+    .cmp-table th,.cmp-table td{padding:8px 4px;border-top:1px solid var(--line);text-align:right;font-weight:400}
+    .cmp-table thead th{color:var(--muted);font-size:13px;border-top:0}
+    .cmp-table th:first-child{text-align:left}
+    </style>
+    <section class="screen" id="screen-home" aria-labelledby="h-home">
+      <header class="head"><div class="brand"><span id="home-logo"></span><div><h1 id="h-home">จดรายจ่าย</h1><p id="home-date"></p></div></div><span class="theme-badge" id="home-badge"></span></header>
+      <div class="stack" id="home-body"></div>
+    </section>
+
+    <style>
+    /* add: manual form and the offline quick-entry parser */
+    .amount-box{display:flex;align-items:center;gap:8px;min-height:84px;padding:0 16px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+    .amount-box span{font:700 40px/1 var(--font-display);color:var(--muted)}
+    .amount-box input{flex:1;min-width:0;border:0;background:transparent;font:700 40px/1.2 var(--font-display);padding:8px 0;outline-offset:6px}
+    .cat-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .cat{min-height:48px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+    .cat.on{background:var(--primary-soft);border-color:var(--primary);color:var(--ink);font-weight:600}
+    .file-btn{position:relative;overflow:hidden;cursor:pointer}
+    .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .file-btn:focus-within{outline:3px solid var(--info-ink);outline-offset:2px}
+    .slip-list{display:flex;flex-direction:column;gap:8px}
+    .slip-row{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+    .slip-thumb{width:56px;height:76px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--track);flex:none}
+    .slip-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .slip-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
+    .slip-top span{text-align:right}
+    .slip-amount{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+    .slip-amount span{font:700 18px/1 var(--font-display);color:var(--muted)}
+    .slip-amount input{flex:1;min-width:0;border:0;background:transparent;font:700 20px/1.2 var(--font-display);padding:6px 0;outline-offset:4px}
+    .slip-main .link{align-self:flex-start}
+    .slip-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .q-item{display:grid;grid-template-columns:minmax(0,1fr) 104px 44px;gap:8px;align-items:center}
+    .q-item .input{min-height:48px;padding:0 12px}
+    .q-type{grid-column:2 / 4;font-size:13px;color:var(--muted);padding-left:4px}
+    </style>
+    <section class="screen" id="screen-add" aria-labelledby="h-add" hidden>
+      <header class="head"><h1 id="h-add">เพิ่มรายการ</h1></header>
+      <div class="stack" id="add-body"></div>
+      <div class="actions" id="add-actions"></div>
+    </section>
+
+    <style>
+    /* history: search, month and category filters, items grouped by day */
+    .month-nav{display:flex;align-items:center;gap:4px}
+    .month-nav b{flex:1;text-align:center;font-size:17px}
+    .day-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;padding:14px 0 6px}
+    .hist-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:6px}
+    </style>
+    <section class="screen" id="screen-history" aria-labelledby="h-history" hidden>
+      <header class="head"><h1 id="h-history">ประวัติ</h1></header>
+      <div class="stack" id="history-filters"></div>
+      <div id="history-list"></div>
+    </section>
+
+    <style>
+    /* settings: budget, categories with keywords, CSV export, backup and restore */
+    .inline{display:flex;gap:8px;align-items:center}
+    .inline .input{flex:1;min-width:0}
+    .cat-row{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;text-align:left}
+    .cat-row .kw{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .swatches,.icon-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .swatch{width:44px;height:44px;border-radius:22px;border:2px solid transparent;background:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0}
+    .swatch.on{border-color:var(--ink)}
+    .swatch i{width:32px;height:32px;border-radius:16px;display:block}
+    .icon-choice{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;padding:0}
+    .icon-choice.on{color:#fff;border-color:transparent}
+    .foot-note{color:var(--muted);font-size:13px;text-align:center;margin:0;padding:0 12px}
+    </style>
+    <section class="screen" id="screen-report" aria-labelledby="h-report" hidden>
+      <header class="head"><h1 id="h-report">สรุป</h1></header>
+      <div class="stack" id="report-body"></div>
+    </section>
+
+    <section class="screen" id="screen-settings" aria-labelledby="h-settings" hidden>
+      <header class="head"><h1 id="h-settings">ตั้งค่า</h1></header>
+      <div class="stack" id="settings-body"></div>
+    </section>
+  </main>
+
+  <style>
+  /* theme picker: every tile is drawn in its own theme */
+  .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .theme{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:92px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:left}
+  .theme.on{border-color:var(--primary)}
+  .theme-demo{display:flex;align-items:center;gap:6px;padding:8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+  .theme-demo b{flex:1;height:18px;border-radius:7px;background:var(--btn);border:2px solid var(--btn-line)}
+  .theme-demo i{width:12px;height:12px;border-radius:6px;flex:none}
+  .theme-name{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600}
+  .theme-name small{font-weight:400;font-size:12px;color:var(--primary)}
+  /* bottom tabs, full-screen sheet (edit / category / export text) and slip viewer */
+  .tabs{display:flex;background:var(--card);border-top:1px solid var(--line);flex:none;position:relative;z-index:2}
+  .tabs button{flex:1;min-width:0;min-height:60px;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px}
+  .tabs button[aria-current="page"]{color:var(--primary);font-weight:600}
+  .tabs .tab-add{flex:0 0 68px}
+  .tab-plus{width:48px;height:48px;border-radius:50%;background:var(--btn);color:var(--btn-ink);border:2px solid var(--btn-line);box-shadow:var(--btn-drop);display:flex;align-items:center;justify-content:center}
+  .tab-plus .glyph{width:26px;height:26px;stroke-width:2.4}
+  .tab-add[aria-current="page"] .tab-plus{outline:3px solid var(--primary-soft);outline-offset:2px}
+  /* first-run welcome */
+  .welcome{position:absolute;inset:0;z-index:35;background:var(--bg);display:flex;flex-direction:column;gap:28px;padding:44px 24px 24px;overflow-y:auto}
+  html:not([data-glass="off"]) .welcome{background:radial-gradient(circle at 105% -5%,var(--g2),transparent 250px),radial-gradient(circle at -15% 50%,var(--g1),transparent 270px),radial-gradient(circle at 105% 105%,var(--g3),transparent 240px),var(--bg)}
+  .welcome-top{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .welcome-top h1{font:700 32px/1.3 var(--font-display);margin:10px 0 0}
+  .welcome-top p{margin:0;color:var(--ink2);font-size:17px;max-width:28ch;text-wrap:pretty}
+  .welcome-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+  .welcome-list li{display:flex;gap:14px;align-items:flex-start}
+  .welcome-list b{display:block}
+  .welcome-list li div span{color:var(--muted);font-size:14px}
+  .welcome-ico{width:44px;height:44px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+  .welcome-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .sheet{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+  .sheet-head{display:flex;align-items:center;gap:8px;padding:12px 8px 8px;flex:none}
+  .sheet-head h2{font:700 20px/1.4 var(--font-display);margin:0}
+  .sheet-body{flex:1;min-height:0;overflow-y:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:14px}
+  .sheet-foot{flex:none;padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  .viewer{position:absolute;inset:0;z-index:30;background:rgba(23,33,31,.94);display:flex;flex-direction:column}
+  .viewer .icon-btn{color:#fff;margin:8px;align-self:flex-end}
+  .viewer div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px 24px}
+  .viewer img{max-width:100%;max-height:100%;border-radius:8px}
+  </style>
+  <nav class="tabs" aria-label="เมนูหลัก">
+    <button type="button" data-act="tab" data-tab="home" aria-current="page"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9"/></svg>หน้าแรก</button>
+    <button type="button" data-act="tab" data-tab="history"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>ประวัติ</button>
+    <button type="button" class="tab-add" data-act="tab" data-tab="add" aria-label="เพิ่มรายการ"><span class="tab-plus"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button type="button" data-act="tab" data-tab="report"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>สรุป</button>
+    <button type="button" data-act="tab" data-tab="settings"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4"/></svg>ตั้งค่า</button>
+  </nav>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <header class="sheet-head">
+      <button type="button" class="icon-btn" data-act="close-sheet" aria-label="ย้อนกลับ"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <h2 id="sheet-title"></h2>
+    </header>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-foot" id="sheet-foot"></div>
+  </div>
+
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden></div>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="รูปสลิป" hidden>
+    <button type="button" class="icon-btn" data-act="close-viewer" aria-label="ปิดรูป"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div><img id="viewer-img" alt="รูปสลิปที่แนบไว้"></div>
+  </div>
+</div>
+
+<style>
+/* look adopted from the reviewed mock-up: heavier Noto Sans Thai, white fields with darker outlines, status as pills,
+   fields and days grouped in cards, a dark message bar. Colours and sizes of the themes are unchanged. */
+:root{--font-body:"Noto Sans Thai",system-ui,-apple-system,"Leelawadee UI",Thonburi,Loma,sans-serif;--field:#FFFFFF}
+.logo{display:block;flex:none;border-radius:24%;object-fit:cover;box-shadow:0 0 0 2px var(--btn-line)}
+.head h1{font-size:22px;font-weight:800;line-height:1.3}
+.card h2,.sheet-head h2{font-weight:800}
+.theme-badge{flex:none;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;white-space:nowrap}
+.theme-badge:empty{display:none}
+.btn{font-weight:800}
+.btn.secondary{background:var(--field);border:1.5px solid rgba(23,33,31,.16);font-weight:700}
+.btn.danger{border:1.5px solid #F5B7B1}
+.chip,.cat{background:var(--field);border:1.5px solid rgba(23,33,31,.12);color:var(--ink);font-weight:700}
+.chip{font-size:13px}
+.chip.on,.cat.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
+.seg{background:rgba(23,33,31,.08)}
+.seg button{font-size:14px;font-weight:700}
+.seg button.on{background:#FFFFFF;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.input{background:var(--field);border:1.5px solid rgba(23,33,31,.15);min-height:50px}
+.field > label,.field > .label{font-weight:700;color:var(--ink2)}
+.amount-box{background:var(--field);border:2px solid var(--btn-line);min-height:82px}
+.amount-box span{font-weight:800;font-size:32px}
+.amount-box input{font-weight:800;font-size:38px}
+.slip-row{background:var(--field);border:1.5px solid rgba(23,33,31,.12)}
+.slip-amount{background:#FFFFFF;border:1.5px solid rgba(23,33,31,.15)}
+.summary .big{font:800 38px/1.15 var(--font-display);letter-spacing:-.5px}
+.summary .pair{padding-bottom:12px;border-bottom:1px solid rgba(23,33,31,.08)}
+.pair b{font-weight:800}
+.band{height:4px} .band i,.band i + i{flex:1}
+.meter .track{height:14px;border-radius:999px;background:rgba(23,33,31,.1);overflow:visible}
+.meter .fill{height:14px;border-radius:999px;position:relative}
+.meter .tip{position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-size:15px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.meter .tick{width:2.5px;margin-left:-1.25px}
+.state{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--ok-soft);color:var(--ok)}
+.state.near{background:#FFF3CD;color:var(--warn-ink)} .state.over{background:var(--danger-soft);color:var(--danger-ink)}
+.toast.notice{align-items:center;background:#17211F;color:#FFFFFF;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.toast .link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FBB315;color:#17211F;font-size:12px;font-weight:800;text-decoration:none}
+.theme.on{border-color:#17211F;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.theme-name small{padding:2px 7px;border-radius:999px;background:#17211F;color:#FFFFFF;font-size:10px;font-weight:800}
+.tabs button[aria-current="page"]{font-weight:800}
+.hist-sum{padding:8px 12px;border-radius:12px;background:var(--info-soft);color:var(--info-ink);font-size:13px;font-weight:700}
+.day-card{padding:12px 14px;gap:0}
+.day-card .day-head{padding:0 0 4px;font-size:13px;font-weight:600}
+.day-card .day-head span:first-child{color:var(--ink);font-size:14px;font-weight:800}
+.hist-row{background:transparent;border:0;border-radius:0;padding:0;margin:0}
+.day-card .hist-row + .hist-row{border-top:1px solid rgba(23,33,31,.07)}
+.welcome-top h1{font-size:30px;font-weight:800}
+.welcome-list{gap:14px;padding:16px;border-radius:20px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.78)}
+.welcome-ico{width:38px;height:38px;border-radius:50%;color:#FFFFFF;background:#257DE0}
+.welcome-list li:nth-child(2) .welcome-ico{background:#00B894} .welcome-list li:nth-child(3) .welcome-ico{background:#F47230}
+[data-glass="liquid"] .card{background:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,.56))}
+</style>
+
+<script>
+(async () => {
+'use strict';
+/* set only in the packaged Android app: the libraries are local files there, and files are saved through the system
+   share sheet. In the web preview it is absent. */
+const APP = window.JOD_APP || null;
+
+/*PURE-START*/
+/* ---------- logic with no DOM access (this part ports straight to the TypeScript app) ---------- */
+const TH_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_DAYS = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+const pad2 = (n) => (n < 10 ? '0' + n : String(n));
+const round2 = (n) => Math.round(n * 100) / 100;
+const toISO = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+
+function parseISO(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const date = new Date(y, mo - 1, d, 12);
+  return date.getFullYear() === y && date.getMonth() === mo - 1 && date.getDate() === d ? date : null;
+}
+function shiftDay(iso, delta) {
+  const d = parseISO(iso) || new Date();
+  d.setDate(d.getDate() + delta);
+  return toISO(d);
+}
+function shiftMonth(key, delta) {
+  const idx = +key.slice(0, 4) * 12 + (+key.slice(5, 7) - 1) + delta;
+  return `${Math.floor(idx / 12)}-${pad2((idx % 12) + 1)}`;
+}
+function daysInMonth(key) {
+  return new Date(+key.slice(0, 4), +key.slice(5, 7), 0).getDate();
+}
+function fmtMonth(key) {
+  return `${TH_MONTHS[+key.slice(5, 7) - 1] || ''} ${+key.slice(0, 4) + 543}`;
+}
+function fmtDate(iso, weekday) {
+  const d = parseISO(iso);
+  if (!d) return String(iso);
+  const base = `${d.getDate()} ${TH_MONTHS_SHORT[d.getMonth()]} ${d.getFullYear() + 543}`;
+  return weekday ? `${TH_DAYS[d.getDay()]}. ${base}` : base;
+}
+function fmtBaht(value) {
+  const safe = Number.isFinite(value) ? value : 0;
+  const parts = round2(Math.abs(safe)).toFixed(2).split('.');
+  const grouped = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${safe < 0 && round2(Math.abs(safe)) > 0 ? '-' : ''}฿${grouped}${parts[1] !== '00' ? '.' + parts[1] : ''}`;
+}
+/** keep only digits and one decimal point (max 2 decimals) while the user types */
+function cleanAmount(text) {
+  const s = String(text).replace(/,/g, '.').replace(/[^0-9.]/g, '');
+  const dot = s.indexOf('.');
+  const trim = (x) => x.replace(/^0+(?=\d)/, '').slice(0, 9);
+  if (dot === -1) return trim(s);
+  return `${trim(s.slice(0, dot)) || '0'}.${s.slice(dot + 1).replace(/\./g, '').slice(0, 2)}`;
+}
+function toAmount(text) {
+  const s = String(text).trim().replace(/,/g, '');
+  if (!/^\d+(\.\d{0,2})?$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isFinite(n) && n > 0 ? round2(n) : null;
+}
+
+/** Pick a category from the note: the longest keyword (or category name) found inside the note wins. */
+function matchCategory(note, categories, forceType) {
+  const text = String(note || '').toLowerCase();
+  let best = null, bestLen = 0;
+  for (const c of categories) {
+    if (forceType && c.type !== forceType) continue;
+    const words = String(c.keywords || '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean);
+    words.push(String(c.name).toLowerCase());
+    for (const w of words) {
+      if (w.length > bestLen && text.includes(w)) { best = c; bestLen = w.length; }
+    }
+  }
+  if (best) return best;
+  const type = forceType || 'EXPENSE';
+  return categories.find((c) => c.locked && c.type === type) || categories.find((c) => c.type === type) || null;
+}
+
+const QTY_UNITS = ['จาน','แก้ว','ขวด','ชิ้น','อัน','ถุง','กล่อง','ลิตร','ใบ','ตัว','คน','ที่','กระป๋อง','ห่อ','ชุด','เที่ยว','กก','กิโล','โล','ลูก','ไม้','ถ้วย','ชาม','แผ่น','คู่','เม็ด','ซอง','แพ็ค','มื้อ','คืน','ชม','ชั่วโมง'];
+const QTY_RE = new RegExp('^\\s*(?:' + QTY_UNITS.join('|') + ')\\.?(?=\\s|\\d|$)');
+const MULTIPLIER = { k: 1000, K: 1000, 'พัน': 1000, 'หมื่น': 10000, 'แสน': 100000 };
+const EDGE_JUNK = /^(?:[\s,;:+=\/-]|และ\s|กับ\s)+|[\s,;:=\/-]+$/g;
+
+/**
+ * Offline quick-entry parser: "กะเพรา 65 โค้ก 20 วิน 30" -> three items.
+ * Rules: an item is "name then amount"; a number followed by a counting word ("2 จาน") or shaped like "7-11"
+ * stays in the name; "1.5k" / "2 พัน" are multiplied; a leading "เมื่อวาน" sets the date; "+" or an income
+ * category marks income. Text left over without an amount is returned in `rest`.
+ */
+function parseQuick(text, categories, today) {
+  let src = String(text || '').replace(/[๐-๙]/g, (d) => String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d))).replace(/ /g, ' ').trim();
+  let date = today;
+  const dm = /^(เมื่อวานซืน|เมื่อวานนี้|เมื่อวาน|วานนี้|วันนี้)[\s,:]*/.exec(src);
+  if (dm) {
+    date = shiftDay(today, dm[1] === 'เมื่อวานซืน' ? -2 : dm[1] === 'วันนี้' ? 0 : -1);
+    src = src.slice(dm[0].length);
+  }
+  const items = [];
+  const re = /\d[\d,]*(?:\.\d+)?/g;
+  let nameStart = 0, m;
+  while ((m = re.exec(src)) !== null) {
+    const start = m.index;
+    let end = start + m[0].length;
+    const after = src.slice(end);
+    const hyphen = /^-\d+/.exec(after);
+    if (hyphen) { re.lastIndex = end + hyphen[0].length; continue; }            // "7-11"
+    if (start > 0 && /[A-Za-z]/.test(src[start - 1])) continue;                  // "A4", "mk2"
+    if (QTY_RE.test(after)) continue;                                            // "2 จาน" is a quantity, not a price
+    let amount = parseFloat(m[0].replace(/,/g, ''));
+    const mult = /^\s?(k|K|พัน|หมื่น|แสน)(?=\s|\d|$|บ)/.exec(after);
+    if (mult) { amount *= MULTIPLIER[mult[1]]; end += mult[0].length; }
+    const unit = /^\s?(?:บาท|บ\.|฿)/.exec(src.slice(end));
+    if (unit) end += unit[0].length;
+    const rawName = src.slice(nameStart, start);
+    nameStart = end;
+    re.lastIndex = end;
+    if (!(amount > 0)) continue;
+    const plus = /^[\s,;]*\+/.test(rawName);
+    const note = rawName.replace(EDGE_JUNK, '').replace(/\s+/g, ' ').slice(0, 80);
+    const cat = matchCategory(note, categories, plus ? 'INCOME' : null);
+    const type = plus || (cat && cat.type === 'INCOME') ? 'INCOME' : 'EXPENSE';
+    items.push({ note, amount: round2(amount), type, categoryId: cat ? cat.id : null });
+  }
+  return { date, items, rest: src.slice(nameStart).replace(EDGE_JUNK, '').trim() };
+}
+
+function csvCell(v) {
+  const s = String(v);
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+const TH_MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+function fmtMonthShort(key, withYear) {
+  const name = TH_MONTH_SHORT[+String(key).slice(5, 7) - 1] || String(key);
+  return withYear ? `${name} ${String((+String(key).slice(0, 4) + 543) % 100).padStart(2, '0')}` : name;
+}
+/** income and expense totals for each of the `count` months that end with `lastKey`, oldest first */
+function monthlyTotals(transactions, lastKey, count) {
+  const out = [];
+  for (let i = count - 1; i >= 0; i -= 1) out.push({ month: shiftMonth(lastKey, -i), income: 0, expense: 0 });
+  const at = new Map(out.map((m) => [m.month, m]));
+  for (const t of transactions) {
+    const m = at.get(String(t.date).slice(0, 7));
+    if (!m) continue;
+    if (t.type === 'INCOME') m.income += t.amount; else m.expense += t.amount;
+  }
+  for (const m of out) { m.income = round2(m.income); m.expense = round2(m.expense); }
+  return out;
+}
+/** a round top for a value axis with at most four even steps above zero, and the labels for those steps */
+function niceAxis(max) {
+  if (!(max > 0)) return { top: 1, step: 1, ticks: [] };
+  const pow = Math.pow(10, Math.floor(Math.log10(max)));
+  let step = pow * 10;
+  for (const m of [0.2, 0.25, 0.5, 1, 2, 2.5, 5]) { if (Math.ceil(max / (m * pow) - 1e-9) <= 4) { step = m * pow; break; } }
+  const count = Math.max(1, Math.ceil(max / step - 1e-9)), top = round2(step * count), ticks = [];
+  const label = (v) => (top >= 1e6 ? `${round2(v / 1e6)}M` : top >= 1e4 ? `${round2(v / 1e3)}K` : String(round2(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  for (let i = 0; i <= count; i += 1) ticks.push({ value: round2(step * i), label: i === 0 ? '0' : label(step * i) });
+  return { top, step: round2(step), ticks };
+}
+/** the slips of a stored record as [{ uri, amount }]; also accepts the older single slip_uri field */
+function cleanSlips(t) {
+  const list = t && Array.isArray(t.slips) ? t.slips : t && typeof t.slip_uri === 'string' ? [{ uri: t.slip_uri }] : [];
+  const out = [];
+  for (const x of list) {
+    if (!x || typeof x.uri !== 'string' || !x.uri.startsWith('data:image/') || out.length >= 10) continue;
+    const a = Number(x.amount);
+    out.push({ uri: x.uri, amount: a > 0 ? round2(a) : null });
+  }
+  return out;
+}
+/** total of the amounts on the attached slips; null while no slip has an amount */
+function slipTotal(slips) {
+  let sum = 0, n = 0;
+  for (const x of slips) if (x && typeof x.amount === 'number' && x.amount > 0) { sum += x.amount; n += 1; }
+  return n ? round2(sum) : null;
+}
+/** CSV with a BOM so Excel reads Thai correctly */
+function buildCsv(rows, categories) {
+  const name = (id) => { const c = categories.find((x) => x.id === id); return c ? c.name : ''; };
+  const lines = [['วันที่', 'ประเภท', 'หมวดหมู่', 'จำนวนเงิน (บาท)', 'โน้ต', 'จำนวนรูปสลิป'].join(',')];
+  for (const t of rows) {
+    lines.push([t.date, t.type === 'INCOME' ? 'รายรับ' : 'รายจ่าย', csvCell(name(t.category_id)), Number(t.amount).toFixed(2), csvCell(t.note || ''), Array.isArray(t.slips) ? t.slips.length : 0].join(','));
+  }
+  return '﻿' + lines.join('\r\n') + '\r\n';
+}
+
+/** Items entered at least twice with the same type, category, note and amount: the "ใช้บ่อย" shortcuts. */
+function topFavorites(transactions, type, limit) {
+  const map = new Map();
+  for (const t of transactions) {
+    if (t.type !== type || !t.note) continue;
+    const key = [t.category_id, t.note, t.amount].join('|');
+    const e = map.get(key) || { count: 0, last: '', t };
+    e.count += 1;
+    if (t.date >= e.last) { e.last = t.date; e.t = t; }
+    map.set(key, e);
+  }
+  return [...map.values()].filter((e) => e.count >= 2)
+    .sort((a, b) => b.count - a.count || (a.last < b.last ? 1 : -1))
+    .slice(0, limit)
+    .map((e) => ({ type, category_id: e.t.category_id, note: e.t.note, amount: e.t.amount, count: e.count }));
+}
+
+const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+/** Validate a backup file and return clean tables, or throw an Error with a message for the user. */
+function normalizeBackup(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.categories) || !Array.isArray(raw.transactions)) {
+    throw new Error('ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอปจดรายจ่าย');
+  }
+  const categories = [];
+  for (const c of raw.categories) {
+    if (!c || !Number.isInteger(c.id) || typeof c.name !== 'string' || c.name.trim() === '') continue;
+    categories.push({
+      id: c.id, name: c.name.trim().slice(0, 24), icon: typeof c.icon === 'string' ? c.icon : 'pricetag',
+      color: COLOR_RE.test(c.color) ? c.color : '#8A9299', keywords: typeof c.keywords === 'string' ? c.keywords : '',
+      type: c.type === 'INCOME' ? 'INCOME' : 'EXPENSE', locked: c.locked === true,
+    });
+  }
+  if (categories.length === 0) throw new Error('ไฟล์สำรองไม่มีหมวดหมู่ที่ใช้ได้');
+  for (const type of ['EXPENSE', 'INCOME']) {
+    if (!categories.some((c) => c.type === type && c.locked)) {
+      const first = categories.find((c) => c.type === type);
+      if (first) first.locked = true;
+      else categories.push({ id: Math.max(...categories.map((c) => c.id)) + 1, name: type === 'INCOME' ? 'รายรับอื่นๆ' : 'อื่นๆ', icon: type === 'INCOME' ? 'wallet' : 'pricetag', color: '#8A9299', keywords: '', type, locked: true });
+    }
+  }
+  const ids = new Set(categories.map((c) => c.id));
+  const fallback = (type) => categories.find((c) => c.type === type && c.locked).id;
+  const transactions = [];
+  let skipped = 0;
+  for (const t of raw.transactions) {
+    const amount = t ? Number(t.amount) : NaN;
+    if (!t || !(amount > 0) || !parseISO(t.date)) { skipped += 1; continue; }
+    const type = t.type === 'INCOME' ? 'INCOME' : 'EXPENSE';
+    transactions.push({
+      id: transactions.length + 1, amount: round2(amount), type, note: typeof t.note === 'string' ? t.note.slice(0, 80) : '',
+      date: t.date, category_id: ids.has(t.category_id) ? t.category_id : fallback(type),
+      slips: cleanSlips(t),
+      created_at: typeof t.created_at === 'string' ? t.created_at : new Date().toISOString(),
+    });
+  }
+  const budgets = [];
+  for (const b of Array.isArray(raw.budgets) ? raw.budgets : []) {
+    if (b && /^\d{4}-\d{2}$/.test(b.month) && Number(b.limit_amount) > 0 && !budgets.some((x) => x.month === b.month)) {
+      budgets.push({ id: budgets.length + 1, month: b.month, limit_amount: round2(Number(b.limit_amount)) });
+    }
+  }
+  return { categories, transactions, budgets, skipped };
+}
+
+const SLIP_AMOUNT_WORDS = /(จำนวนเงิน|จำนวน|ยอดเงิน|ยอดโอน|ยอดชำระ|ยอดรวม|รวมทั้งสิ้น|รวมเงิน|สุทธิ|amount|total|paid)/i;
+const SLIP_SKIP_WORDS = /(ค่าธรรมเนียม|คงเหลือ|เงินทอน|ทอนเงิน|เงินสด|ส่วนลด|ภาษี|fee|balance|change|cash|discount|vat)/i;
+const SLIP_MONEY_MARK = /(บาท|฿|thb|baht)/i;
+const SLIP_DATE_HINT = /(\d{1,2}\s*[\/-]\s*\d{1,2}|25\d{2}|ม\.ค|ก\.พ|มี\.ค|เม\.ย|พ\.ค|มิ\.ย|ก\.ค|ส\.ค|ก\.ย|ต\.ค|พ\.ย|ธ\.ค|\sน\.|\b[ap]m\b)/i;
+const SLIP_DECIMAL = /(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{1,7})\.(\d{2})(?!\d|\.\d)/g;
+const SLIP_WHOLE = /(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{1,7})\s*(?:บาท|฿|thb|baht)/gi;
+
+/**
+ * Find the paid amount in text read from a transfer slip (the output of an on-device text reader).
+ * Money on Thai slips is printed with two decimals ("1,250.00"), so those numbers are the candidates;
+ * dates, times, account and reference numbers are not. A label such as "จำนวนเงิน" on the same line or
+ * the line above raises a candidate, "ค่าธรรมเนียม" / "คงเหลือ" lowers it, and with no labels at all
+ * (a reader that cannot read Thai) the largest non-zero candidate wins.
+ * Returns { amount, candidates }: the best guess (or null) and up to four values to offer the user.
+ */
+function amountFromSlipText(text) {
+  const lines = String(text || '').replace(/[๐-๙]/g, (d) => String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d))).split(/\r?\n/);
+  const found = new Map();
+  const add = (value, score) => {
+    if (value > 0 && value < 1e8) found.set(value, Math.max(found.has(value) ? found.get(value) : -Infinity, score));
+  };
+  const scan = (pattern, toValue) => {
+    let label = '';
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      const context = `${label} ${line}`;
+      let base = 0;
+      if (SLIP_AMOUNT_WORDS.test(line)) base += 3; else if (SLIP_AMOUNT_WORDS.test(label)) base += 2;
+      if (SLIP_SKIP_WORDS.test(context)) base -= 5;
+      if (SLIP_MONEY_MARK.test(line)) base += 1;
+      pattern.lastIndex = 0;
+      let m, hits = 0;
+      while ((m = pattern.exec(line)) !== null) {
+        hits += 1;
+        const value = toValue(m);
+        // "18.45" next to other numbers (day, year) is a time of day, not money
+        const others = (line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length)).match(/\d+/g);
+        const timeLike = m[2] !== undefined && value < 24 && +m[2] < 60 && (SLIP_DATE_HINT.test(line) || (others !== null && others.length >= 2));
+        add(value, base - (timeLike ? 4 : 0));
+      }
+      label = hits === 0 ? line : '';          // a line without a number may be the label of the next line
+    }
+  };
+  scan(SLIP_DECIMAL, (m) => round2(parseFloat(m[1].replace(/,/g, '') + '.' + m[2])));
+  if (found.size === 0) scan(SLIP_WHOLE, (m) => parseFloat(m[1].replace(/,/g, '')));
+  const ranked = [...found.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0]);
+  return {
+    amount: ranked.length && ranked[0][1] > -3 ? ranked[0][0] : null,
+    candidates: ranked.slice(0, 4).map((r) => r[0]),
+  };
+}
+/*PURE-END*/
+
+/* ---------- data: same three tables as the SQLite design ---------- */
+const PALETTE = ['#257DE0', '#F47230', '#00B894', '#F2A600', '#EE7FAC', '#008A17', '#6A4CE2', '#EC4647', '#8A9299'];
+/* icon names follow the Ionicons set used by the Android app; the map picks the web-font glyph for this preview */
+const ICONS = {
+  restaurant: 'md-restaurant', cafe: 'md-cafe', pizza: 'md-pizza', beer: 'md-beer', bus: 'md-bus', car: 'md-car', train: 'md-train',
+  airplane: 'md-airplane', bicycle: 'md-bicycle', receipt: 'md-paper', flash: 'md-flash', water: 'md-water', wifi: 'md-wifi',
+  'phone-portrait': 'md-phone-portrait', home: 'md-home', basket: 'md-basket', cart: 'md-cart', shirt: 'md-shirt',
+  'game-controller': 'logo-game-controller-b', film: 'md-film', book: 'md-book', 'musical-notes': 'md-musical-notes', fitness: 'md-fitness',
+  medkit: 'md-medkit', paw: 'md-paw', gift: 'md-gift', school: 'md-school', heart: 'md-heart', pricetag: 'md-pricetag', cash: 'md-cash',
+  wallet: 'md-wallet', card: 'md-card', briefcase: 'md-briefcase', trophy: 'md-trophy',
+};
+const UI_ICONS = {
+  back: 'ios-arrow-back', forward: 'ios-arrow-forward', camera: 'md-camera', images: 'md-images', attach: 'md-attach', trash: 'md-trash',
+  check: 'md-checkmark', 'check-circle': 'md-checkmark-circle', alert: 'md-alert', warning: 'md-warning', info: 'md-information-circle',
+  close: 'md-close', search: 'md-search', add: 'md-add', star: 'md-star', download: 'md-download', upload: 'md-cloud-upload',
+  copy: 'md-copy', refresh: 'md-refresh', pie: 'md-pie', stats: 'md-stats', create: 'md-create', calendar: 'md-calendar',
+};
+const SEED_CATEGORIES = [
+  { name: 'อาหาร', icon: 'restaurant', color: PALETTE[0], type: 'EXPENSE', locked: false, keywords: 'ข้าว,กะเพรา,ก๋วยเตี๋ยว,กาแฟ,โค้ก,ชา,น้ำ,ส้มตำ,หมูกระทะ,ขนม,ชาบู,ไก่ทอด,มาม่า,เซเว่น,7-11,ผัดไทย,ชานม' },
+  { name: 'เดินทาง', icon: 'bus', color: PALETTE[1], type: 'EXPENSE', locked: false, keywords: 'วิน,แท็กซี่,bts,mrt,รถเมล์,น้ำมัน,ทางด่วน,grab,bolt,ค่ารถ,เรือ,รถไฟ,ที่จอดรถ' },
+  { name: 'บิลรายเดือน', icon: 'receipt', color: PALETTE[2], type: 'EXPENSE', locked: false, keywords: 'ค่าไฟ,ค่าน้ำ,เน็ต,ค่าโทรศัพท์,ค่าเช่า,ค่าห้อง,netflix,spotify,ประกัน,ผ่อน' },
+  { name: 'ช้อปปิ้ง', icon: 'basket', color: PALETTE[3], type: 'EXPENSE', locked: false, keywords: 'เสื้อ,กางเกง,รองเท้า,shopee,lazada,ของใช้,สบู่,แชมพู,กระเป๋า' },
+  { name: 'งานอดิเรก', icon: 'game-controller', color: PALETTE[4], type: 'EXPENSE', locked: false, keywords: 'เกม,หนัง,หนังสือ,คอนเสิร์ต,ฟิตเนส,กีฬา,ต้นไม้' },
+  { name: 'อื่นๆ', icon: 'pricetag', color: PALETTE[8], type: 'EXPENSE', locked: true, keywords: '' },
+  { name: 'เงินเดือน', icon: 'cash', color: PALETTE[5], type: 'INCOME', locked: false, keywords: 'เงินเดือน,โบนัส,ค่าจ้าง,โอที' },
+  { name: 'รายรับอื่นๆ', icon: 'wallet', color: PALETTE[6], type: 'INCOME', locked: true, keywords: 'ขายของ,คืนเงิน,ดอกเบี้ย,ถูกหวย' },
+];
+const STORE_KEY = 'jodraijai.preview.v1';
+const today = () => toISO(new Date());
+const monthNow = () => today().slice(0, 7);
+
+function seed() {
+  const t = today(), month = t.slice(0, 7), first = month + '-01';
+  const categories = SEED_CATEGORIES.map((c, i) => ({ id: i + 1, ...c }));
+  const idOf = (name) => categories.find((c) => c.name === name).id;
+  const day = (n) => { const d = shiftDay(t, n); return d < first ? first : d; };   // keep samples inside this month
+  const rows = [
+    [0, 'EXPENSE', 65, 'กะเพราไก่ไข่ดาว', 'อาหาร'], [0, 'EXPENSE', 20, 'โค้ก', 'อาหาร'], [0, 'EXPENSE', 30, 'วิน', 'เดินทาง'],
+    [-1, 'EXPENSE', 55, 'กาแฟ', 'อาหาร'], [-1, 'EXPENSE', 189, 'ชาบู', 'อาหาร'], [-1, 'EXPENSE', 44, 'BTS', 'เดินทาง'],
+    [-2, 'EXPENSE', 1250.5, 'ค่าไฟ', 'บิลรายเดือน'], [-2, 'EXPENSE', 599, 'ค่าเน็ต', 'บิลรายเดือน'], [-2, 'EXPENSE', 65, 'กะเพราไก่ไข่ดาว', 'อาหาร'],
+    [-3, 'EXPENSE', 390, 'เสื้อยืด', 'ช้อปปิ้ง'], [-3, 'EXPENSE', 30, 'วิน', 'เดินทาง'], [-3, 'EXPENSE', 55, 'กาแฟ', 'อาหาร'],
+    [-40, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [-40, 'EXPENSE', 250, 'หนังสือ', 'งานอดิเรก'], [-40, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'],
+  ];
+  const transactions = rows.map((r, i) => ({ id: i + 1, amount: r[2], type: r[1], note: r[3], date: day(r[0]), category_id: idOf(r[4]), slips: [], created_at: new Date().toISOString() }));
+  const earlier = [   // months back, day, type, amount, note, category
+    [1, 1, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'], [1, 1, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [1, 12, 'EXPENSE', 6850, 'ค่าอาหารทั้งเดือน', 'อาหาร'], [1, 20, 'EXPENSE', 3950, 'ของใช้ในบ้าน', 'ช้อปปิ้ง'],
+    [2, 1, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'], [2, 18, 'INCOME', 3500, 'ขายของ', 'รายรับอื่นๆ'], [2, 1, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [2, 9, 'EXPENSE', 7200, 'ค่าอาหารทั้งเดือน', 'อาหาร'], [2, 22, 'EXPENSE', 10100, 'โทรศัพท์ใหม่', 'ช้อปปิ้ง'],
+    [3, 1, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'], [3, 1, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [3, 14, 'EXPENSE', 6400, 'ค่าอาหารทั้งเดือน', 'อาหาร'], [3, 25, 'EXPENSE', 2000, 'ค่าเดินทาง', 'เดินทาง'],
+    [4, 1, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'], [4, 1, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [4, 10, 'EXPENSE', 7900, 'ค่าอาหารทั้งเดือน', 'อาหาร'], [4, 19, 'EXPENSE', 5000, 'ซ่อมรถ', 'เดินทาง'],
+    [5, 1, 'INCOME', 28000, 'เงินเดือน', 'เงินเดือน'], [5, 1, 'EXPENSE', 4500, 'ค่าห้อง', 'บิลรายเดือน'], [5, 8, 'EXPENSE', 7000, 'ค่าอาหารทั้งเดือน', 'อาหาร'], [5, 16, 'EXPENSE', 19000, 'เที่ยวต่างจังหวัด', 'งานอดิเรก'],
+  ];
+  for (const r of earlier) transactions.push({ id: transactions.length + 1, amount: r[3], type: r[2], note: r[4], date: `${shiftMonth(month, -r[0])}-${String(r[1]).padStart(2, '0')}`, category_id: idOf(r[5]), slips: [], created_at: new Date().toISOString() });
+  return { categories, transactions, budgets: [{ id: 1, month, limit_amount: 9000 }], seq: { c: categories.length, t: transactions.length, b: 1 }, sample: true };
+}
+
+/* ---------- storage ----------
+   IndexedDB holds one record with everything except pictures and one record per slip picture, so a save stays small
+   however many slips there are and nothing hits the 5 MB limit of localStorage. In memory a transaction still carries
+   its pictures as data URLs. Where IndexedDB is missing, the old single localStorage entry is used. */
+let storageOk = true;
+const store = { idb: null, keys: new Map(), saved: new Set(), seq: 0, chain: Promise.resolve() };
+const idbDone = (req) => new Promise((resolve, reject) => { req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); });
+const validDb = (d) => !!(d && Array.isArray(d.categories) && Array.isArray(d.transactions) && Array.isArray(d.budgets) && d.seq);
+function openStore() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('jodraijai', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('main'); req.result.createObjectStore('slips'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('blocked'));
+  });
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY), d = raw ? JSON.parse(raw) : null;
+    if (!validDb(d)) return null;
+    for (const t of d.transactions) { t.slips = cleanSlips(t); delete t.slip_uri; }
+    return d;
+  } catch (e) { return null; }
+}
+async function loadDb() {
+  try {
+    store.idb = await openStore();
+    const tx = store.idb.transaction(['main', 'slips'], 'readonly');
+    const [d, keys, urls] = await Promise.all([idbDone(tx.objectStore('main').get('db')), idbDone(tx.objectStore('slips').getAllKeys()), idbDone(tx.objectStore('slips').getAll())]);
+    if (validDb(d)) {
+      const pics = new Map(keys.map((k, i) => [k, urls[i]]));
+      for (const k of keys) { store.saved.add(k); const n = +String(k).slice(1); if (n > store.seq) store.seq = n; }
+      for (const t of d.transactions) {
+        const list = [];
+        for (const x of Array.isArray(t.slips) ? t.slips : []) { const uri = x && pics.get(x.key); if (uri) { store.keys.set(uri, x.key); list.push({ uri, amount: x.amount }); } }
+        t.slips = cleanSlips({ slips: list });
+      }
+      return d;
+    }
+  } catch (e) { store.idb = null; }
+  return loadLocal();   // also the way data saved by an earlier version of this page is carried over
+}
+function saveDb() {
+  if (!store.idb) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); storageOk = true; } catch (e) { storageOk = false; }
+    return;
+  }
+  const used = new Set(), fresh = [];
+  const lite = { ...db, transactions: db.transactions.map((t) => ({ ...t, slips: t.slips.map((x) => {
+    let key = store.keys.get(x.uri);
+    if (!key) { store.seq += 1; key = `s${store.seq}`; store.keys.set(x.uri, key); }
+    if (!store.saved.has(key)) { store.saved.add(key); fresh.push([key, x.uri]); }
+    used.add(key);
+    return { key, amount: x.amount };
+  }) })) };
+  const gone = [...store.saved].filter((k) => !used.has(k));
+  for (const k of gone) store.saved.delete(k);
+  store.chain = store.chain.then(() => new Promise((resolve) => {
+    try {
+      const tx = store.idb.transaction(['main', 'slips'], 'readwrite');
+      for (const [k, uri] of fresh) tx.objectStore('slips').put(uri, k);
+      for (const k of gone) tx.objectStore('slips').delete(k);
+      tx.objectStore('main').put(lite, 'db');
+      tx.oncomplete = () => { storageOk = true; resolve(); };
+      tx.onerror = tx.onabort = () => { storageOk = false; for (const [k] of fresh) store.saved.delete(k); resolve(); };
+    } catch (e) { storageOk = false; resolve(); }
+  }));
+}
+const storedDb = await loadDb();
+let db = storedDb || seed();
+/* for the automated checks: what is in memory, and a promise that settles when every save has been written */
+window.__jod = { snapshot: () => ({ ...db, transactions: db.transactions.map((t) => ({ ...t, slips: t.slips.map((x) => ({ amount: x.amount, uri: x.uri.slice(0, 22) })) })) }), flushed: () => store.chain };
+/* colour themes: the tokens live in the stylesheet, the choice is stored with the data */
+const THEMES = [['mint', 'เขียวมินต์', '🍃'], ['sky', 'ฟ้าใส', '☁️'], ['butter', 'เหลืองเนย', '🧈'], ['milk', 'ชมพูนม', '🥛'], ['peach', 'ส้มพีช', '🍑'], ['cream', 'ครีมแดง', '🍒'], ['berry', 'ยีนส์แดง', '👖'], ['lemon', 'เลมอนฟ้า', '🍋']];
+const themeNow = () => THEMES.find((t) => t[0] === themeId());
+const themeId = () => (THEMES.some((t) => t[0] === db.theme) ? db.theme : 'mint');
+/* surfaces: translucent unless the user picked another one, or the device asks for less transparency */
+const SURFACES = [['liquid', 'หยดน้ำ', 'liquid'], ['glass', 'กระจกฝ้า', 'on'], ['clear', 'โปร่งแสง', 'clear'], ['solid', 'ทึบ', 'off']];
+function surfaceId() {
+  if (SURFACES.some((x) => x[0] === db.surface)) return db.surface;
+  if (db.glass === false) return 'solid';   // set by an earlier version of this page
+  return window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches ? 'solid' : 'liquid';
+}
+function applyTheme() { const root = document.documentElement; root.dataset.theme = themeId(); root.dataset.glass = SURFACES.find((x) => x[0] === surfaceId())[2]; scheduleLenses();
+  if (window.ReactNativeWebView) { try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'theme', bg: getComputedStyle(root).getPropertyValue('--bg').trim() })); } catch (e) { /* the frame keeps its colour */ } }
+}
+
+/* ---------- liquid surface: a panel bends what is behind it near its edges, like a drop of water ----------
+   For each panel size a displacement map is drawn once: neutral grey in the middle, and inside a bezel along the
+   rounded edge the red/green channels say how far towards the middle to fetch the picture from (more at the rim).
+   An SVG filter applies the map to the panel's backdrop. Only Chromium runs SVG filters in backdrop-filter, so other
+   browsers keep the plain blur from the stylesheet. */
+const LENS = { ok: null, filters: new Map(), frame: 0 };
+const LENS_TARGETS = [['.tabs', { bezel: 26, scale: 110, blur: 4 }], ['.actions', { bezel: 22, scale: 84, blur: 2 }], ['.card', { bezel: 20, scale: 64, blur: 1.5 }]];
+function lensSupported() {
+  if (LENS.ok === null) {
+    try { LENS.ok = /Chrome\/\d+/.test(navigator.userAgent) && !!(window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#a)')); } catch (e) { LENS.ok = false; }
+  }
+  return LENS.ok;
+}
+function lensMapUrl(w, h, radius, bezel) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+  const hx = w / 2, hy = h / 2, r = Math.min(radius, hx, hy), b = Math.min(bezel, hx, hy);
+  for (let y = 0, i = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1, i += 4) {
+      const cx = x + 0.5 - hx, cy = y + 0.5 - hy, qx = Math.abs(cx) - (hx - r), qy = Math.abs(cy) - (hy - r);
+      let inside, nx = 0, ny = 0;   // inside: distance from the rounded edge; n: direction pointing out of the panel
+      if (qx > 0 && qy > 0) { const len = Math.hypot(qx, qy) || 1; inside = r - len; nx = (qx / len) * Math.sign(cx); ny = (qy / len) * Math.sign(cy); }
+      else if (qx > qy) { inside = r - qx; nx = Math.sign(cx); }
+      else { inside = r - qy; ny = Math.sign(cy); }
+      const t = inside < 0 ? 0 : Math.max(0, 1 - inside / b), bend = t * t;
+      px[i] = Math.round(128 - 127 * nx * bend); px[i + 1] = Math.round(128 - 127 * ny * bend); px[i + 2] = 128; px[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+function lensFilterId(w, h, radius, k) {
+  const id = `lens-${w}x${h}r${radius}b${k.bezel}s${k.scale}`;
+  if (LENS.filters.has(id)) return id;
+  const NS = 'http://www.w3.org/2000/svg', make = (name, attrs) => { const el = document.createElementNS(NS, name); for (const key of Object.keys(attrs)) el.setAttribute(key, attrs[key]); return el; };
+  const filter = make('filter', { id, x: '0', y: '0', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
+  filter.appendChild(make('feImage', { href: lensMapUrl(w, h, radius, k.bezel), x: '0', y: '0', width: String(w), height: String(h), preserveAspectRatio: 'none', result: 'map' }));
+  filter.appendChild(make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: String(k.scale), xChannelSelector: 'R', yChannelSelector: 'G' }));
+  $('lens-defs').appendChild(filter);
+  LENS.filters.set(id, filter);
+  return id;
+}
+function applyLenses() {
+  LENS.frame = 0;
+  const liquid = document.documentElement.dataset.glass === 'liquid' && lensSupported();
+  for (const [selector, k] of LENS_TARGETS) {
+    for (const el of document.querySelectorAll(selector)) {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      if (!liquid || !w || !h || w * h > 900000) {
+        if (el.dataset.lens) { el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; delete el.dataset.lens; }
+        continue;
+      }
+      const id = lensFilterId(w, h, Math.round(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0), k);
+      if (el.dataset.lens === id) continue;
+      const value = `url(#${id}) blur(${k.blur}px) saturate(1.5)`;
+      el.dataset.lens = id; el.style.backdropFilter = value; el.style.webkitBackdropFilter = value;
+    }
+  }
+  if (LENS.filters.size > 24) {   // drop maps of sizes that are no longer on screen
+    const used = new Set(Array.from(document.querySelectorAll('[data-lens]'), (el) => el.dataset.lens));
+    for (const [id, node] of LENS.filters) if (!used.has(id)) { node.remove(); LENS.filters.delete(id); }
+  }
+}
+function scheduleLenses() { if (!LENS.frame) LENS.frame = requestAnimationFrame(applyLenses); }
+applyTheme();
+
+const catById = (id) => db.categories.find((c) => c.id === id) || null;
+const fallbackCat = (type) => db.categories.find((c) => c.locked && c.type === type) || db.categories.find((c) => c.type === type) || null;
+const inMonth = (t, month) => t.date.slice(0, 7) === month;
+const sumOf = (rows) => round2(rows.reduce((s, t) => s + t.amount, 0));
+const byNewest = (a, b) => (a.date === b.date ? b.id - a.id : a.date < b.date ? 1 : -1);
+/** budget for a month: its own row, otherwise the latest earlier month's budget carries forward */
+function budgetFor(month) {
+  const exact = db.budgets.find((b) => b.month === month);
+  if (exact) return exact.limit_amount;
+  const earlier = db.budgets.filter((b) => b.month < month).sort((a, b) => (a.month < b.month ? 1 : -1))[0];
+  return earlier ? earlier.limit_amount : null;
+}
+
+/* ---------- view helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeColor = (c) => (COLOR_RE.test(c) ? c : '#8A9299');
+const icon = (name) => `<i class="icon ion-${UI_ICONS[name] || ICONS[name] || 'md-pricetag'}" aria-hidden="true"></i>`;
+/* shapes for icon-only buttons, drawn inline so they never depend on the icon font */
+const GLYPHS = { prev: 'M15 6l-6 6 6 6', next: 'M9 6l6 6-6 6', trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3', bolt: 'M13 3L5 14h6l-1 7 8-11h-6z', receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', chart: 'M5 20v-9M12 20V4M19 20v-6' };
+const logoSvg = (size) => `<img class="logo" src="logo.jpg" width="${size}" height="${size}" alt="">`;
+const glyph = (name) => `<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${GLYPHS[name]}"/></svg>`;
+const relDay = (iso) => (iso === today() ? 'วันนี้' : iso === shiftDay(today(), -1) ? 'เมื่อวาน' : fmtDate(iso, true));
+const blankForm = (type) => ({ id: null, type: type || 'EXPENSE', amountText: '', categoryId: null, note: '', date: today(), slips: [], autoAmount: null, queueBusy: false, claudeReading: false, readError: '', slipNote: '' });
+const notice = (tone, text, extra) => `<div class="notice ${tone}">${icon(tone === 'error' ? 'alert' : tone === 'warn' ? 'warning' : tone === 'success' ? 'check-circle' : 'info')}<p>${esc(text)}${extra || ''}</p></div>`;
+
+const ui = {
+  tab: 'home', addMode: 'manual', chart: 'bar', chartSel: null, reportMonth: null, reportType: 'EXPENSE', cmpTable: false, addError: '',
+  welcome: !db.welcomed, welcomeFresh: !storedDb,
+  quickText: '', quick: { date: today(), items: [], rest: '' }, quickDateManual: false,
+  hist: { month: monthNow(), cat: null, q: '' },
+  sheet: null, sheetError: '', confirmDelete: false, catForm: null, exportText: null,
+  budgetNote: null, catNote: null, backupNote: null, pendingRestore: null, csvMonth: monthNow(),
+};
+let addForm = blankForm();
+let editForm = null;
+let toastTimer = null, toastRun = null;
+let downloadsApi = null;
+/* slip reading in this web preview: 'pending' until the host answers, then 'ready' or 'off' */
+let reader = { state: 'pending', api: null, abort: null };
+
+/** a short message at the top; `action` adds one button (for example Undo) and keeps the message up longer */
+function toast(text, tone, action) {
+  const el = $('toast');
+  el.className = `toast notice ${tone || 'success'}`;
+  el.innerHTML = `${icon(tone === 'error' ? 'alert' : tone === 'warn' ? 'warning' : tone === 'info' ? 'info' : 'check-circle')}<p>${esc(text)}</p>${action ? `<button type="button" class="link" data-act="toast-action">${esc(action.label)}</button>` : ''}`;
+  toastRun = action ? action.run : null;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; toastRun = null; }, action ? 7000 : 3500);
+}
+function rowHtml(t, showDate) {
+  const c = catById(t.category_id);
+  const title = t.note || (c ? c.name : 'ไม่มีหมวดหมู่');
+  const sub = [t.note && c ? c.name : '', showDate ? relDay(t.date) : ''].filter(Boolean).join(' | ');
+  const income = t.type === 'INCOME';
+  return `<button type="button" class="row" data-act="open-tx" data-id="${t.id}" aria-label="${esc(`${title} ${income ? 'รายรับ' : 'รายจ่าย'} ${fmtBaht(t.amount)} แตะเพื่อดูหรือแก้ไข`)}">
+    <span class="ico" style="background:${safeColor(c ? c.color : '')}">${icon(c ? c.icon : 'pricetag')}</span>
+    <span class="row-body"><span class="row-title">${esc(title)}</span><span class="row-sub">${t.slips.length ? `${icon('attach')} ${t.slips.length > 1 ? `${t.slips.length} รูป ` : ''}` : ''}${esc(sub || (income ? 'รายรับ' : 'รายจ่าย'))}</span></span>
+    <span class="row-amt num ${income ? 'pos' : ''}">${income ? '+' : ''}${fmtBaht(t.amount)}</span></button>`;
+}
+
+/* ---------- home: this month at a glance ---------- */
+function renderHome() {
+  const month = monthNow(), t = today(), dayNo = +t.slice(8, 10);
+  $('home-date').textContent = fmtDate(t, true);
+  $('home-logo').innerHTML = logoSvg(44);
+  $('home-badge').innerHTML = `<span aria-hidden="true">${themeNow()[2]}</span> ${themeNow()[1]}`;
+  const rows = db.transactions.filter((x) => inMonth(x, month));
+  const expenseRows = rows.filter((x) => x.type === 'EXPENSE');
+  const spent = sumOf(expenseRows), income = sumOf(rows.filter((x) => x.type === 'INCOME'));
+  const budget = budgetFor(month);
+  let html = '';
+
+  if (db.sample) {
+    html += notice('info', 'รายการที่เห็นเป็นข้อมูลตัวอย่าง ', '<button type="button" class="link" data-act="clear-sample">ล้างข้อมูลตัวอย่าง</button>');
+  }
+  if (db.transactions.length === 0) {
+    html += `<div class="card"><div class="empty">${logoSvg(56)}<b>เริ่มจดรายการแรกกัน</b><span>แตะปุ่มบวกที่แถบล่าง พิมพ์ยอด เลือกหมวด แล้วบันทึก หรือพิมพ์รวดเดียวหลายรายการก็ได้</span><button type="button" class="btn small" data-act="tab" data-tab="add">จดรายการแรก</button></div></div>`;
+  }
+
+  let meter = '';
+  if (budget !== null && budget > 0) {
+    const ratio = spent / budget, state = ratio >= 1 ? 'over' : ratio >= 0.8 ? 'near' : 'ok';
+    const look = { ok: ['var(--ok)', 'check-circle', 'อยู่ในงบ'], near: ['var(--warn)', 'alert', 'ใกล้เต็มงบ'], over: ['var(--danger)', 'warning', 'เกินงบแล้ว'] }[state];
+    const total = daysInMonth(month), left = total - dayNo + 1, remain = round2(budget - spent);
+    const hint = remain < 0 ? `เกินงบมา ${fmtBaht(-remain)}` : `เหลือ ${fmtBaht(remain)} ใช้ได้อีกวันละ ${fmtBaht(Math.floor(remain / left))} (${left} วัน)`;
+    meter = `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(ratio * 100))}" aria-label="ใช้งบไปแล้ว ${Math.round(ratio * 100)} เปอร์เซ็นต์ ${look[2]}">
+        <div class="track"><div class="fill" style="width:${Math.max(4, Math.min(100, ratio * 100)).toFixed(1)}%;background:${look[0]}"><span class="tip" aria-hidden="true">${themeNow()[2]}</span></div></div>
+        <div class="tick" style="left:${((dayNo / total) * 100).toFixed(1)}%"></div></div>
+      <div class="meter-labels"><span class="state ${state}">${icon(look[1])}${look[2]} ${Math.round(ratio * 100)}%</span><span class="cap num">งบ ${fmtBaht(budget)}</span></div>
+      <div>${esc(hint)}</div>
+      <div class="legend"><i></i>ขีดบนแถบคือวันนี้ของเดือน ถ้าแถบสีวิ่งนำขีด แปลว่าใช้เร็วกว่าจังหวะของเดือน</div>`;
+  } else {
+    meter = `<div>ยังไม่ได้ตั้งงบเดือนนี้</div><div><button type="button" class="btn secondary small" data-act="tab" data-tab="settings">${icon('wallet')}ตั้งงบรายเดือน</button></div>`;
+  }
+  html += `<div class="card summary">
+    <div><div class="cap">รายจ่าย${esc(fmtMonth(month))}</div><div class="big num">${fmtBaht(spent)}</div></div>
+    <div class="pair"><div><span class="cap">วันนี้จ่าย</span><b class="num">${fmtBaht(sumOf(expenseRows.filter((x) => x.date === t)))}</b></div><div><span class="cap">เฉลี่ยต่อวันของเดือนนี้</span><b class="num">${fmtBaht(round2(spent / dayNo))}</b></div></div>
+    ${meter}</div>`;
+
+  if (db.transactions.length > 0) {
+    html += `<div class="card viz"><div class="card-head"><h2>รายรับ เทียบ รายจ่าย</h2><button type="button" class="link" data-act="tab" data-tab="report">ดูสรุป</button></div>${compareRowsHtml({ income, expense: spent })}</div>`;
+    const favs = topFavorites(db.transactions, 'EXPENSE', 4);
+    if (favs.length) {
+      html += `<div class="card"><h2>จดซ้ำรายการที่ใช้บ่อย</h2><div class="chips">${favs.map((v, i) => { const c = catById(v.category_id); return `<button type="button" class="chip" data-act="home-fav" data-i="${i}"><span class="dot" style="background:${safeColor(c ? c.color : '')}"></span>${esc(v.note)} <span class="num">${fmtBaht(v.amount)}</span></button>`; }).join('')}</div><div class="cap">แตะแล้วแอปเติมให้ในหน้าเพิ่มรายการ ตรวจแล้วกดบันทึก</div></div>`;
+    }
+    const recent = db.transactions.slice().sort(byNewest).slice(0, 5);
+    html += `<div class="card"><div class="card-head"><h2>รายการล่าสุด</h2><button type="button" class="link" data-act="tab" data-tab="history">ดูทั้งหมด</button></div><div class="divide">${recent.map((x) => rowHtml(x, true)).join('')}</div></div>`;
+  }
+  $('home-body').innerHTML = html;
+}
+
+/* ---------- income against expense ---------- */
+/** one month as two bars on one scale, with the difference spelled out. The key swatches double as the chart legend. */
+function compareRowsHtml(sel) {
+  const top = Math.max(sel.income, sel.expense), width = (v) => (v > 0 ? Math.max(1.5, (v / top) * 100).toFixed(1) : '0');
+  const net = round2(sel.income - sel.expense), share = sel.income > 0 ? `ใช้ไป ${Math.round((sel.expense / sel.income) * 100)}% ของรายรับ` : 'เดือนนี้ยังไม่มีรายรับ';
+  let verdict;
+  if (top === 0) verdict = '<div class="cap">ยังไม่มีรายการในเดือนนี้</div>';
+  else if (net > 0) verdict = `<div><span class="state ok">${icon('check-circle')}รับมากกว่าจ่าย ${fmtBaht(net)}</span></div><div class="cap">${share}</div>`;
+  else if (net === 0) verdict = `<div><span class="state near">${icon('alert')}รับเท่ากับจ่ายพอดี</span></div><div class="cap">${share}</div>`;
+  else verdict = `<div><span class="state over">${icon('warning')}จ่ายมากกว่ารับ ${fmtBaht(-net)}</span></div><div class="cap">${share}</div>`;
+  const row = (cls, name, v) => `<div class="cmp-row"><span class="cmp-key"><i class="sw ${cls}"></i>${name}</span><span class="cmp-track"><i class="${cls}" style="width:${width(v)}%"></i></span><b class="num">${fmtBaht(v)}</b></div>`;
+  return `<div class="cmp-rows">${row('in', 'รายรับ', sel.income)}${row('out', 'รายจ่าย', sel.expense)}</div>${verdict}`;
+}
+/** the chosen month, then six months as paired columns. Tapping a month is this chart's hover layer and moves the
+    whole summary to that month; the table carries every exact figure. */
+function compareCardHtml(month) {
+  const now = monthNow(), last = month >= shiftMonth(now, -5) ? now : month;
+  const months = monthlyTotals(db.transactions, last, 6), sel = months.find((m) => m.month === month);
+  const peak = Math.max(...months.map((m) => Math.max(m.income, m.expense)));
+  if (peak <= 0) return `<div class="card viz"><h2>รายรับ เทียบ รายจ่าย</h2>${compareRowsHtml(sel)}</div>`;
+  const axis = niceAxis(peak), height = (v) => (v > 0 ? Math.max(1.5, (v / axis.top) * 100).toFixed(1) : '0');
+  const grid = axis.ticks.map((t) => `<span style="bottom:${((t.value / axis.top) * 100).toFixed(2)}%"><i>${t.label}</i></span>`).join('');
+  const cols = months.map((m, i) => {
+    const on = m.month === month, label = `${fmtMonth(m.month)} รายรับ ${fmtBaht(m.income)} รายจ่าย ${fmtBaht(m.expense)}`;
+    return `<button type="button" class="cmp-col ${on ? 'on' : ''}" data-act="cmp-month" data-m="${m.month}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}"><span class="cmp-bars"><i class="in" style="height:${height(m.income)}%"></i><i class="out" style="height:${height(m.expense)}%"></i></span><span class="cmp-m">${fmtMonthShort(m.month, i === 0 || m.month.endsWith('-01'))}</span></button>`;
+  }).join('');
+  const plain = (v) => `${v < 0 ? '-' : ''}${fmtBaht(Math.abs(v)).replace('฿', '')}`;
+  const table = ui.cmpTable ? `<table class="cmp-table"><caption>รายรับและรายจ่าย 6 เดือน หน่วยเป็นบาท</caption><thead><tr><th scope="col">เดือน</th><th scope="col">รายรับ</th><th scope="col">รายจ่าย</th><th scope="col">คงเหลือ</th></tr></thead><tbody>${months.slice().reverse().map((m) => `<tr><th scope="row">${fmtMonthShort(m.month, true)}</th><td class="num">${plain(m.income)}</td><td class="num">${plain(m.expense)}</td><td class="num">${plain(round2(m.income - m.expense))}</td></tr>`).join('')}</tbody></table>` : '';
+  return `<div class="card viz"><div class="card-head"><h2>รายรับ เทียบ รายจ่าย</h2><button type="button" class="link" data-act="cmp-table" aria-expanded="${ui.cmpTable}">${ui.cmpTable ? 'ซ่อนตาราง' : 'ดูเป็นตาราง'}</button></div>
+    ${compareRowsHtml(sel)}
+    <div class="cap">${last === now ? '6 เดือนล่าสุด' : `6 เดือนถึง${esc(fmtMonth(last))}`} แตะเดือนเพื่อดูสรุปของเดือนนั้น</div>
+    <div class="cmp" role="group" aria-label="รายรับและรายจ่าย 6 เดือน"><div class="cmp-grid" aria-hidden="true">${grid}</div><div class="cmp-cols">${cols}</div></div>
+    ${table}</div>`;
+}
+/** one month split by category, for expenses or for income */
+function categoryCardHtml(month) {
+  const type = ui.reportType === 'INCOME' ? 'INCOME' : 'EXPENSE', word = type === 'INCOME' ? 'รายรับ' : 'รายจ่าย';
+  const rows = db.transactions.filter((x) => inMonth(x, month) && x.type === type), sum = sumOf(rows);
+  const typeChips = `<div class="chips" role="group" aria-label="ชนิดรายการ">${[['EXPENSE', 'รายจ่าย'], ['INCOME', 'รายรับ']].map(([v, name]) => `<button type="button" class="chip ${v === type ? 'on' : ''}" aria-pressed="${v === type}" data-act="report-type" data-v="${v}">${name}</button>`).join('')}</div>`;
+  const totals = new Map();
+  for (const x of rows) totals.set(x.category_id, round2((totals.get(x.category_id) || 0) + x.amount));
+  const cats = [...totals.entries()].map(([id, total]) => ({ id, total, c: catById(id) })).sort((a, b) => b.total - a.total);
+  if (cats.length === 0) {
+    return `<div class="card"><h2>${word}แยกตามหมวดหมู่</h2>${typeChips}<div class="empty">${icon('pie')}<b>${esc(fmtMonth(month))}ยังไม่มี${word}</b><span>เมื่อจด${word}แล้ว สัดส่วนของแต่ละหมวดจะขึ้นที่นี่</span>${month === monthNow() ? '<button type="button" class="btn small" data-act="tab" data-tab="add">เพิ่มรายการ</button>' : ''}</div></div>`;
+  }
+  if (ui.chartSel !== null && !cats.some((x) => x.id === ui.chartSel)) ui.chartSel = null;
+  const pct = (v) => { const p = (v / sum) * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
+  const sel = cats.find((x) => x.id === ui.chartSel) || null, max = cats[0].total;
+  let donut = '';
+  if (ui.chart === 'donut') {
+    const S = 184, W = 24, R = (S - W) / 2, C = S / 2, gap = cats.length > 1 ? 2 / (2 * Math.PI * R) : 0;
+    const pt = (f) => { const a = -Math.PI / 2 + f * 2 * Math.PI; return `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`; };
+    let cur = 0;
+    const arcs = cats.map((x) => {
+      const s0 = cur; cur += x.total / sum;
+      const e = Math.min(1, Math.max(s0 + 0.002, cur - gap)), color = safeColor(x.c ? x.c.color : ''), op = ui.chartSel === null || ui.chartSel === x.id ? 1 : 0.25;
+      return cats.length === 1
+        ? `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${color}" stroke-width="${W}"/>`
+        : `<path d="M ${pt(s0)} A ${R} ${R} 0 ${e - s0 > 0.5 ? 1 : 0} 1 ${pt(e)}" fill="none" stroke="${color}" stroke-width="${W}" opacity="${op}"/>`;
+    }).join('');
+    donut = `<div class="donut"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="กราฟโดนัทสัดส่วน${word}ตามหมวดหมู่"><circle cx="${C}" cy="${C}" r="${R}" fill="none" style="stroke:var(--track)" stroke-width="${W}"/>${arcs}</svg>
+      <div class="donut-center"><span class="cap">${esc(sel && sel.c ? sel.c.name : 'รวม' + word)}</span><b class="num">${fmtBaht(sel ? sel.total : sum)}</b>${sel ? `<span class="cap">${pct(sel.total)}</span>` : ''}</div></div>`;
+  }
+  const list = cats.map((x) => {
+    const on = ui.chartSel === x.id, dim = ui.chartSel !== null && !on, color = safeColor(x.c ? x.c.color : '');
+    return `<button type="button" class="bar-row ${on ? 'on' : ''} ${dim ? 'dim' : ''}" data-act="chart-sel" data-id="${x.id}" aria-pressed="${on}">
+      <span class="bar-head"><span class="ico sm" style="background:${color}">${icon(x.c ? x.c.icon : 'pricetag')}</span><span class="name">${esc(x.c ? x.c.name : 'ไม่มีหมวดหมู่')}</span><span class="pct num">${pct(x.total)}</span><span class="amt num">${fmtBaht(x.total)}</span></span>
+      ${ui.chart === 'bar' ? `<span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.max(2, (x.total / max) * 100).toFixed(1)}%;background:${color}"></span></span>` : ''}</button>`;
+  }).join('');
+  return `<div class="card"><h2>${word}แยกตามหมวดหมู่</h2>${typeChips}
+    <div class="seg" role="group" aria-label="รูปแบบกราฟ"><button type="button" class="${ui.chart === 'bar' ? 'on' : ''}" aria-pressed="${ui.chart === 'bar'}" data-act="chart" data-mode="bar">${icon('stats')}กราฟแท่ง</button><button type="button" class="${ui.chart === 'donut' ? 'on' : ''}" aria-pressed="${ui.chart === 'donut'}" data-act="chart" data-mode="donut">${icon('pie')}โดนัท</button></div>
+    ${donut}<div>${list}</div></div>`;
+}
+/* ---------- summary: any month, income against expense and the split by category ---------- */
+function renderReport() {
+  const now = monthNow();
+  if (!/^\d{4}-\d{2}$/.test(ui.reportMonth || '') || ui.reportMonth > now) ui.reportMonth = now;
+  const month = ui.reportMonth;
+  $('report-body').innerHTML = `<div class="month-nav"><button type="button" class="icon-btn" data-act="report-month" data-d="-1" aria-label="เดือนก่อนหน้า">${glyph('prev')}</button><b aria-live="polite">${esc(fmtMonth(month))}</b><button type="button" class="icon-btn" data-act="report-month" data-d="1" aria-label="เดือนถัดไป" ${month >= now ? 'disabled' : ''}>${glyph('next')}</button>${month !== now ? '<button type="button" class="chip" data-act="report-now">เดือนนี้</button>' : ''}</div>
+    ${compareCardHtml(month)}${categoryCardHtml(month)}`;
+}
+/* ---------- first-run welcome ---------- */
+const WELCOME_POINTS = [
+  ['bolt', 'พิมพ์รวดเดียว', 'พิมพ์ กะเพรา 65 โค้ก 20 วิน 30 แล้วแอปแยกรายการและเลือกหมวดให้'],
+  ['receipt', 'แนบสลิป แอปอ่านยอดให้', 'อ่านในเครื่อง ไม่ส่งรูปออกไปไหน แนบหลายใบแล้วรวมยอดให้'],
+  ['chart', 'เห็นภาพรวมของเดือน', 'รายรับเทียบรายจ่าย งบที่เหลือ และหมวดที่ใช้มากที่สุด'],
+];
+function renderWelcome() {
+  const el = $('welcome'), was = el.hidden;
+  el.hidden = !ui.welcome;
+  if (!ui.welcome) { el.innerHTML = ''; return; }
+  const pick = ui.welcomeFresh && db.sample;   // a first visit starts on sample data: let the user keep it or start empty
+  el.innerHTML = `<div class="welcome-top">${logoSvg(92)}<h1 id="welcome-title">จดรายจ่าย</h1><p>จดรายรับรายจ่ายให้จบในไม่กี่วินาที ข้อมูลทั้งหมดอยู่ในเครื่องของคุณ</p></div>
+    <ul class="welcome-list">${WELCOME_POINTS.map(([g, title, text]) => `<li><span class="welcome-ico">${glyph(g)}</span><div><b>${title}</b><span>${text}</span></div></li>`).join('')}</ul>
+    <div class="welcome-actions">${pick
+      ? '<button type="button" class="btn block" data-act="welcome-go" data-keep="0">เริ่มจดของฉันเอง</button><button type="button" class="btn secondary block" data-act="welcome-go" data-keep="1">ดูข้อมูลตัวอย่างก่อน</button><p class="help">ข้อมูลตัวอย่างล้างได้ทุกเมื่อที่หน้า ตั้งค่า</p>'
+      : '<button type="button" class="btn block" data-act="welcome-go" data-keep="1">เริ่มใช้งาน</button>'}</div>`;
+  if (was) el.querySelector('.btn').focus({ preventScroll: true });
+}
+
+/* ---------- the shared entry form (add + edit) ---------- */
+function formHtml(f, scope) {
+  const cats = db.categories.filter((c) => c.type === f.type), t = today(), y = shiftDay(t, -1);
+  const favs = scope === 'add' ? topFavorites(db.transactions, f.type, 6) : [];
+  return `
+  <div class="seg" role="group" aria-label="ประเภทรายการ">
+    <button type="button" class="${f.type === 'EXPENSE' ? 'on' : ''}" aria-pressed="${f.type === 'EXPENSE'}" data-act="set-type" data-scope="${scope}" data-type="EXPENSE">รายจ่าย</button>
+    <button type="button" class="${f.type === 'INCOME' ? 'on' : ''}" aria-pressed="${f.type === 'INCOME'}" data-act="set-type" data-scope="${scope}" data-type="INCOME">รายรับ</button>
+  </div>
+  <div class="card"><div class="field"><label for="${scope}-amount">ยอดเงิน</label>
+    <div class="amount-box"><span aria-hidden="true">฿</span><input id="${scope}-amount" class="num" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="12" value="${esc(f.amountText)}" data-field="amountText" data-scope="${scope}"></div></div>
+  ${favs.length ? `<div class="field"><span class="label">รายการที่ใช้บ่อย แตะเพื่อเติมให้</span><div class="chips scroll">${favs.map((v, i) => { const c = catById(v.category_id); return `<button type="button" class="chip" data-act="fav" data-i="${i}"><span class="dot" style="background:${safeColor(c ? c.color : '')}"></span>${esc(v.note)} <span class="num">${fmtBaht(v.amount)}</span></button>`; }).join('')}</div></div>` : ''}
+  </div><div class="card"><div class="field"><span class="label" id="${scope}-cat-label">หมวดหมู่</span>
+    <div class="cat-grid" role="group" aria-labelledby="${scope}-cat-label">${cats.map((c) => `<button type="button" class="cat ${c.id === f.categoryId ? 'on' : ''}" aria-pressed="${c.id === f.categoryId}" data-act="pick-cat" data-scope="${scope}" data-id="${c.id}"><span class="ico sm" style="background:${safeColor(c.color)}">${icon(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>
+  <div class="field"><label for="${scope}-date">วันที่</label>
+    <div class="chips"><button type="button" class="chip ${f.date === t ? 'on' : ''}" aria-pressed="${f.date === t}" data-act="set-date" data-scope="${scope}" data-date="${t}">วันนี้</button><button type="button" class="chip ${f.date === y ? 'on' : ''}" aria-pressed="${f.date === y}" data-act="set-date" data-scope="${scope}" data-date="${y}">เมื่อวาน</button>
+      <input type="date" id="${scope}-date" class="input date" value="${esc(f.date)}" data-field="date" data-scope="${scope}"></div></div>
+  <div class="field"><label for="${scope}-note">โน้ต (ไม่ใส่ก็ได้)</label><input id="${scope}-note" class="input" maxlength="80" autocomplete="off" placeholder="เช่น ข้าวกลางวัน" value="${esc(f.note)}" data-field="note" data-scope="${scope}"></div>
+  </div><div class="card">${slipFieldHtml(f, scope)}</div>`;
+}
+/* ---------- reading the amount from a slip ----------
+   1) offline: the Tesseract engine runs inside this browser. Its script and the model file load once, after that
+      nothing is sent anywhere. The Android app will use an on-device reader the same way.
+   2) only if that engine cannot start in this page, and only when the user taps the button, Claude reads the picture. */
+const ENGINE_SRC = APP ? `${APP.vendor}tesseract/tesseract.min.js` : 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const ENGINE_WORKER_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js';
+const MODEL_FILE = 'eng-traineddata.b64.txt';   // the English/digits model, stored beside this page as base64 text
+const MODEL_ADDRESS = 'https://cdn.jsdelivr.net/npm/slip-reader-local-model';
+async function wasmAllowed() {
+  try { await WebAssembly.instantiate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); return true; } catch (e) { return false; }
+}
+const engine = { state: 'idle', worker: null, promise: null, error: '' };
+const withTimeout = (promise, ms, label) => Promise.race([promise, new Promise((_, reject) => { setTimeout(() => reject(new Error(label)), ms); })]);
+const engineReady = () => window.Tesseract && typeof window.Tesseract.createWorker === 'function';
+function loadEngineScript() {
+  if (engineReady()) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement('script');
+    tag.src = ENGINE_SRC;
+    tag.async = true;
+    tag.onload = () => (engineReady() ? resolve() : reject(new Error('โหลดสคริปต์ตัวอ่านแล้วแต่เรียกใช้ไม่ได้')));
+    tag.onerror = () => reject(new Error('โหลดสคริปต์ตัวอ่านไม่ได้'));
+    document.head.appendChild(tag);
+  });
+}
+/** Runs inside the engine's worker: answer the engine's request for its model from memory, then load the engine. */
+function workerBootstrap(src, channelName) {
+  const report = (ok, error) => { try { const ch = new BroadcastChannel(channelName); ch.postMessage({ ok, error }); ch.close(); } catch (e) { /* no channel here: the page falls back to its timeout */ } };
+  const realFetch = self.fetch.bind(self);
+  self.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/eng\.traineddata(\.gz)?(\?|$)/.test(url)) {
+      const bin = atob(self.__MODEL_B64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return Promise.resolve(new Response(bytes, { status: 200, headers: { 'content-type': 'application/octet-stream' } }));
+    }
+    return realFetch(input, init);
+  };
+  try { importScripts(src); report(true, ''); } catch (e) { report(false, String((e && e.message) || e)); throw e; }
+}
+/** Fetch the model file that ships with this page and wrap it, with the bootstrap above, into one worker script. */
+async function buildWorkerUrl(channelName) {
+  const res = await fetch(MODEL_FILE);
+  if (!res.ok) throw new Error(`โหลดไฟล์โมเดลตัวอ่านไม่ได้ (${res.status})`);
+  const b64 = (await res.text()).trim();
+  if (!/^[A-Za-z0-9+/=]+$/.test(b64.slice(0, 4096))) throw new Error('ไฟล์โมเดลตัวอ่านไม่ถูกต้อง');
+  const code = `(${workerBootstrap.toString()})(${JSON.stringify(ENGINE_WORKER_SRC)}, ${JSON.stringify(channelName)});`;
+  return URL.createObjectURL(new Blob(['self.__MODEL_B64="', b64, '";\n', code], { type: 'text/javascript' }));
+}
+function startEngine() {
+  if (engine.promise) return engine.promise;
+  engine.state = 'loading';
+  engine.error = '';
+  engine.promise = (async () => {
+    await withTimeout(loadEngineScript(), 30000, 'โหลดสคริปต์ตัวอ่านนานเกินไป');
+    if (!(await wasmAllowed())) throw new Error('หน้านี้รัน WebAssembly ไม่ได้');
+    if (APP) {   // packaged app: worker, engine core and model are files beside the page (the worker reads them itself)
+      const dir = new URL(`${APP.vendor}tesseract`, document.baseURI).href;
+      const local = await withTimeout(window.Tesseract.createWorker('eng', 1, { workerPath: `${dir}/boot-worker.js`, workerBlobURL: false, corePath: dir, langPath: dir, gzip: false, cacheMethod: 'none', errorHandler: () => {} }), 60000, 'เตรียมตัวอ่านนานเกินไป');
+      engine.worker = local;
+      engine.state = 'ready';
+      return local;
+    }
+    const channelName = `slip-reader-${Math.random().toString(36).slice(2)}`;
+    const bootFailed = new Promise((_, reject) => {
+      try {
+        const ch = new BroadcastChannel(channelName);
+        ch.onmessage = (ev) => { ch.close(); if (ev.data && ev.data.ok === false) reject(new Error('โหลดตัวอ่านในตัวทำงานเบื้องหลังไม่ได้')); };
+      } catch (e) { /* no channel: the timeout below still ends the wait */ }
+    });
+    bootFailed.catch(() => {});
+    const workerUrl = await withTimeout(buildWorkerUrl(channelName), 60000, 'โหลดไฟล์โมเดลตัวอ่านนานเกินไป');
+    // MODEL_ADDRESS is never requested: the worker answers the engine's request for eng.traineddata from memory
+    const created = window.Tesseract.createWorker('eng', 1, { workerPath: workerUrl, workerBlobURL: false, langPath: MODEL_ADDRESS, gzip: false, cacheMethod: 'none', errorHandler: () => {} });
+    const worker = await withTimeout(Promise.race([created, bootFailed]), 60000, 'เตรียมตัวอ่านนานเกินไป');
+    engine.worker = worker;
+    engine.state = 'ready';
+    return worker;
+  })().catch((e) => {
+    engine.state = 'failed';
+    engine.promise = null;
+    engine.error = String((e && e.message) || e || 'ไม่ทราบสาเหตุ').slice(0, 160);
+    throw e;
+  });
+  return engine.promise;
+}
+/** read with the in-browser engine: sparse-text layout first, automatic layout if that finds no amount */
+let engineChain = Promise.resolve();
+function readOffline(slip) {
+  const run = engineChain.then(() => readOfflineNow(slip));
+  engineChain = run.catch(() => {});
+  return run;
+}
+async function readOfflineNow(slip) {
+  const worker = await startEngine();
+  const blob = dataUrlToBlob(slip);
+  let best = { amount: null, candidates: [] };
+  for (const mode of ['11', '3']) {
+    await worker.setParameters({ tessedit_pageseg_mode: mode });
+    const res = await withTimeout(worker.recognize(blob), 90000, 'อ่านรูปนานเกินไป');
+    const r = amountFromSlipText(res && res.data && typeof res.data.text === 'string' ? res.data.text : '');
+    if (r.amount !== null) return r;
+    if (r.candidates.length > best.candidates.length) best = r;
+  }
+  return best;
+}
+
+/* ---------- slips on a form ----------
+   A form holds any number of slips. Each slip has its own amount (read from the picture, picked from what was found,
+   or typed), and the amount box at the top follows their total until the user types a different amount there. */
+const MAX_SLIPS = 10;
+let slipSeq = 0;
+function newSlip(url, amount, status) {
+  slipSeq += 1;
+  const a = typeof amount === 'number' && amount > 0 ? amount : null;
+  return { id: slipSeq, url, status, amount: a, amountText: a === null ? '' : String(a), candidates: [], engine: null, typed: false, job: null };
+}
+const slipBusy = (x) => x.status === 'queued' || x.status === 'reading';
+/** true while the amount box is empty or still shows the total this form put there */
+function slipLinked(f) {
+  const cur = toAmount(f.amountText);
+  return cur === null || (f.autoAmount !== null && cur === f.autoAmount);
+}
+/** bring the amount box in line with the slips; a different amount typed by the user is left alone */
+function syncAmount(f) {
+  const total = slipTotal(f.slips), cur = toAmount(f.amountText);
+  if (total !== null && cur === total) { f.autoAmount = total; return; }
+  if (!slipLinked(f)) return;
+  if (total === null) { if (f.autoAmount !== null) { f.amountText = ''; f.autoAmount = null; } return; }
+  f.amountText = String(total);
+  f.autoAmount = total;
+}
+const SLIP_STATE = { queued: 'รออ่านยอด', reading: 'กำลังอ่านยอด', done: 'อ่านยอดแล้ว', manual: 'ใส่ยอดเอง', none: 'อ่านยอดไม่ได้ ใส่เองได้', failed: 'ยังอ่านไม่ได้ ใส่เองได้', idle: 'ยังไม่ได้อ่านยอด', empty: 'ยังไม่มียอด', saved: '' };
+const slipStateText = (x) => (x.status === 'done' && x.engine === 'claude' ? 'Claude อ่านให้' : SLIP_STATE[x.status] || '');
+function slipCandsHtml(x, scope) {
+  if (x.candidates.length < 2) return '';
+  return `<span class="help">ยอดที่พบในรูปนี้ แตะเพื่อเปลี่ยน</span><div class="chips">${x.candidates.map((v) => `<button type="button" class="chip num ${x.amount === v ? 'on' : ''}" aria-pressed="${x.amount === v}" data-act="use-amount" data-scope="${scope}" data-id="${x.id}" data-v="${v}">${fmtBaht(v)}</button>`).join('')}</div>`;
+}
+function slipRowHtml(x, i, scope) {
+  const retry = ['none', 'idle', 'empty'].includes(x.status) ? `<button type="button" class="link" data-act="read-slip" data-scope="${scope}" data-id="${x.id}">อ่านยอดจากรูปนี้</button>` : '';
+  return `<div class="slip-row">
+    <button type="button" class="slip-thumb" data-act="view-slip" data-scope="${scope}" data-id="${x.id}" aria-label="ดูรูปสลิปที่ ${i + 1} ขนาดใหญ่"><img src="${esc(x.url)}" alt=""></button>
+    <div class="slip-main">
+      <div class="slip-top"><label for="${scope}-slip-${x.id}">ยอดของสลิป ${i + 1}</label><span id="${scope}-slip-state-${x.id}">${slipStateText(x)}</span></div>
+      <div class="slip-amount"><span aria-hidden="true">฿</span><input id="${scope}-slip-${x.id}" class="num" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="12" value="${esc(x.amountText)}" data-sfield="amount" data-scope="${scope}" data-id="${x.id}"></div>
+      <div id="${scope}-slip-cands-${x.id}" class="slip-main">${slipCandsHtml(x, scope)}</div>
+      ${retry}
+    </div>
+    <button type="button" class="icon-btn" data-act="remove-slip" data-scope="${scope}" data-id="${x.id}" aria-label="เอาสลิปที่ ${i + 1} ออก">${glyph('trash')}</button>
+  </div>`;
+}
+/** what the slips add up to, whether that is what the amount box shows, and what still needs attention */
+function slipSummaryHtml(f, scope) {
+  if (!f.slips.length) return '';
+  const total = slipTotal(f.slips), cur = toAmount(f.amountText);
+  const busy = f.slips.filter(slipBusy).length, failed = f.slips.filter((x) => x.status === 'failed').length;
+  const counted = f.slips.filter((x) => x.amount !== null).length;
+  const missing = f.slips.filter((x) => !slipBusy(x) && x.status !== 'failed' && x.amount === null).length;
+  const claudeBtn = reader.state === 'ready' ? `<button type="button" class="btn ghost small" data-act="read-claude" data-scope="${scope}">ให้ Claude อ่านแทน</button>` : '';
+  let html = '';
+  if (busy) html += `<div class="notice info" role="status">${icon('info')}<p>${f.claudeReading ? `กำลังให้ Claude อ่านสลิป เหลือ ${busy} รูป` : `กำลังอ่านยอดจากสลิปในเครื่อง เหลือ ${busy} รูป ครั้งแรกต้องโหลดตัวอ่านก่อน อาจใช้เวลาสักครู่`} <button type="button" class="link" data-act="stop-read" data-scope="${scope}">หยุดอ่าน</button></p></div>`;
+  if (total !== null && cur === total) {
+    html += notice('success', f.slips.length > 1 ? `ยอดรวมจากสลิป ${counted} รูป ${fmtBaht(total)} อยู่ในช่องยอดเงินแล้ว ตรวจให้ถูกก่อนบันทึก` : `อ่านยอดได้ ${fmtBaht(total)} เติมในช่องยอดเงินแล้ว ตรวจให้ถูกก่อนบันทึก`);
+  } else if (total !== null) {
+    html += `${notice('warn', `${f.slips.length > 1 ? `ยอดรวมจากสลิป ${counted} รูป` : 'ยอดจากสลิป'} ${fmtBaht(total)} ไม่ตรงกับยอดเงินที่กรอกไว้${cur !== null ? ` ${fmtBaht(cur)}` : ''}`)}<div><button type="button" class="btn secondary small" data-act="use-slip-total" data-scope="${scope}">ใช้ยอดจากสลิป ${fmtBaht(total)}</button></div>`;
+  }
+  if (missing && total !== null) html += notice('warn', `มี ${missing} สลิปที่ยังไม่มียอด ยอดรวมจึงยังไม่ครบ ใส่ยอดของสลิปนั้นเองได้`);
+  if (failed) {
+    html += `${notice('warn', `ตัวอ่านในเครื่องอ่าน ${failed} รูปไม่สำเร็จ (${f.readError || engine.error || 'ไม่ทราบสาเหตุ'}) ใส่ยอดของสลิปนั้นเองได้`)}<div class="chips"><button type="button" class="btn secondary small" data-act="read-slip" data-scope="${scope}">${icon('search')}ลองอ่านอีกครั้ง</button>${claudeBtn}</div>${claudeBtn ? '<p class="help">ถ้าเลือกให้ Claude อ่าน รูปจะถูกส่งให้ Claude แอป Android จริงจะอ่านในเครื่องเท่านั้น</p>' : ''}`;
+  }
+  if (f.slipNote) html += notice('error', f.slipNote);
+  if (!failed) html += f.slips.some((x) => x.engine === 'claude') ? '<p class="help">สลิปที่ขึ้นว่า Claude อ่านให้ ถูกส่งให้ Claude อ่าน ที่เหลืออ่านในเบราว์เซอร์นี้เอง</p>' : '<p class="help">อ่านในเบราว์เซอร์นี้เอง ไม่ได้ส่งรูปออกไปไหน</p>';
+  return html;
+}
+function slipFieldHtml(f, scope) {
+  const sum = slipSummaryHtml(f, scope), more = f.slips.length > 0;
+  return `<div class="field"><span class="label">รูปสลิป (ไม่แนบก็ได้ แนบได้หลายรูป แอปรวมยอดให้)</span>
+    ${more ? `<div class="slip-list">${f.slips.map((x, i) => slipRowHtml(x, i, scope)).join('')}</div>` : ''}
+    <div id="${scope}-slip-sum" class="stack" ${sum ? '' : 'hidden'}>${sum}</div>
+    ${f.slips.length >= MAX_SLIPS ? `<p class="help">แนบได้สูงสุด ${MAX_SLIPS} รูปต่อรายการ</p>` : `<div class="chips"><label class="btn secondary small file-btn">${icon('camera')}${more ? 'ถ่ายเพิ่ม' : 'ถ่ายรูป'}<input type="file" accept="image/*" capture="environment" data-file="slip" data-scope="${scope}" aria-label="ถ่ายรูปสลิป"></label><label class="btn secondary small file-btn">${icon('images')}${more ? 'เลือกรูปเพิ่ม' : 'เลือกจากแกลเลอรี'}<input type="file" accept="image/*" multiple data-file="slip" data-scope="${scope}" aria-label="เลือกรูปสลิปจากแกลเลอรี เลือกได้หลายรูป"></label></div>`}
+    ${more ? '' : '<p class="help">เลือกจากแกลเลอรีได้ครั้งละหลายรูป แอปอ่านยอดของแต่ละสลิปในเครื่องแล้วรวมให้</p>'}
+  </div>`;
+}
+/** after typing in an amount box: update the parts that depend on it without redrawing the form (the caret stays put) */
+function refreshSlipParts(f, scope, x) {
+  const box = $(`${scope}-amount`);
+  if (box && box !== document.activeElement && box.value !== f.amountText) box.value = f.amountText;
+  const sum = $(`${scope}-slip-sum`);
+  if (sum) { const html = slipSummaryHtml(f, scope); sum.innerHTML = html; sum.hidden = !html; }
+  if (!x) return;
+  const cands = $(`${scope}-slip-cands-${x.id}`), state = $(`${scope}-slip-state-${x.id}`);
+  if (cands) cands.innerHTML = slipCandsHtml(x, scope);
+  if (state) state.textContent = slipStateText(x);
+}
+function dataUrlToBlob(url) {
+  const comma = url.indexOf(','), mime = (/^data:([^;,]+)/.exec(url) || [])[1] || 'image/jpeg';
+  const bin = atob(url.slice(comma + 1)), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+/** redraw a form after background work without stealing the caret from the field being typed in */
+function rerenderFormKeepFocus(scope) {
+  const el = document.activeElement, id = el && el.id ? el.id : '';
+  let caret = null;
+  try { caret = el && typeof el.selectionStart === 'number' ? [el.selectionStart, el.selectionEnd] : null; } catch (e) { caret = null; }
+  rerenderForm(scope);
+  const again = id ? document.getElementById(id) : null;
+  if (again && again !== document.activeElement) {
+    again.focus({ preventScroll: true });
+    if (caret) { try { again.setSelectionRange(caret[0], caret[1]); } catch (e) { /* this input type has no caret range */ } }
+  }
+}
+/** put what was read on the slip; an amount the user typed for that slip while it was being read is kept */
+function applySlipRead(x, r, how) {
+  x.job = null;
+  x.engine = how;
+  x.candidates = r.candidates.slice(0, 4);
+  if (x.typed && x.amount !== null) { x.status = 'manual'; return; }
+  if (r.amount === null) { x.status = 'none'; return; }
+  x.status = 'done';
+  x.amount = r.amount;
+  x.amountText = String(r.amount);
+}
+/** read every waiting slip of a form, one after another, with the in-browser engine */
+async function runSlipQueue(scope) {
+  const f = formOf(scope);
+  if (!f || f.queueBusy) return;
+  f.queueBusy = true;
+  try {
+    for (;;) {
+      if (formOf(scope) !== f) return;
+      const x = f.slips.find((y) => y.status === 'queued');
+      if (!x) return;
+      const job = {};
+      x.job = job;
+      x.status = 'reading';
+      rerenderFormKeepFocus(scope);
+      let r = null, error = null;
+      try { r = await readOffline(x.url); } catch (e) { error = e || new Error('ไม่ทราบสาเหตุ'); }
+      if (formOf(scope) !== f) return;
+      const current = f.slips.includes(x) && x.job === job;
+      if (error) {
+        // the engine could not start or run, so the slips still waiting would fail the same way
+        f.readError = String(error.message || error).slice(0, 160);
+        for (const y of f.slips) if (y.status === 'queued' || (y === x && current)) { y.status = 'failed'; y.job = null; }
+      } else if (current) applySlipRead(x, r, 'offline');
+      syncAmount(f);
+      rerenderFormKeepFocus(scope);
+    }
+  } finally { f.queueBusy = false; }
+}
+const SLIP_PROMPT = 'รูปนี้คือสลิปโอนเงินหรือใบเสร็จ ช่วยทำหน้าที่เป็นตัวอ่านตัวอักษร: คัดลอกข้อความทุกบรรทัดที่เห็นในรูปตามลำดับจากบนลงล่าง บรรทัดละหนึ่งบรรทัด คงตัวเลข จุดทศนิยม และเครื่องหมายตามที่เห็นทุกตัว ไม่ต้องอธิบาย ไม่ต้องสรุป ไม่ต้องคำนวณ ถ้าอ่านไม่ได้เลยให้ตอบคำว่า ไม่พบข้อความ';
+/** only from the explicit button: Claude reads the slips the in-browser engine could not */
+async function readWithClaude(scope) {
+  const f = formOf(scope);
+  if (!f || f.queueBusy || reader.state !== 'ready') return;
+  const list = f.slips.filter((x) => x.status === 'failed');
+  if (!list.length) return;
+  const ctl = new AbortController();
+  reader.abort = ctl;
+  f.queueBusy = true; f.claudeReading = true; f.slipNote = '';
+  for (const x of list) x.status = 'queued';
+  const giveUp = () => { for (const y of list) if (f.slips.includes(y) && slipBusy(y)) { y.status = 'failed'; y.job = null; } };
+  try {
+    for (const x of list) {
+      if (formOf(scope) !== f) return;
+      if (!f.slips.includes(x) || x.status !== 'queued') continue;
+      const job = {};
+      x.job = job;
+      x.status = 'reading';
+      rerenderFormKeepFocus(scope);
+      try {
+        const { text } = await reader.api(SLIP_PROMPT, { images: [dataUrlToBlob(x.url)], modelTier: 'quick', signal: ctl.signal });
+        if (formOf(scope) === f && f.slips.includes(x) && x.job === job) applySlipRead(x, amountFromSlipText(text), 'claude');
+      } catch (e) {
+        const code = e && e.code;
+        if (code === 'cancelled') return;
+        if (code === 'image_rejected') { if (x.job === job) { x.status = 'none'; x.job = null; } continue; }
+        giveUp();
+        if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'images_unavailable'].includes(code)) reader.state = 'off';
+        else if (code === 'rate_limited') f.slipNote = 'ใช้งานถี่เกินไปหรือถึงโควตาการใช้ Claude แล้ว รอสักครู่แล้วลองอีกครั้ง หรือใส่ยอดเอง';
+        else if (code === 'session_expired') f.slipNote = 'ต้องเข้าสู่ระบบ Claude ใหม่ก่อนจึงจะอ่านรูปได้ ระหว่างนี้ใส่ยอดเองได้';
+        else f.slipNote = 'ให้ Claude อ่านสลิปไม่สำเร็จ ลองอีกครั้ง หรือใส่ยอดเอง';
+        return;
+      }
+      if (formOf(scope) === f) { syncAmount(f); rerenderFormKeepFocus(scope); }
+    }
+  } finally {
+    f.queueBusy = false; f.claudeReading = false;
+    if (reader.abort === ctl) reader.abort = null;
+    if (formOf(scope) === f) { syncAmount(f); rerenderFormKeepFocus(scope); }
+  }
+}
+/** downscale the picked pictures, add them to the form as they are ready, and start reading */
+async function addSlipFiles(scope, files) {
+  const f = formOf(scope);
+  if (!f) return;
+  const room = Math.max(0, MAX_SLIPS - f.slips.length);
+  let bad = 0;
+  for (const file of files.slice(0, room)) {
+    let url = null;
+    try { url = await readImage(file); } catch (e) { bad += 1; }
+    if (formOf(scope) !== f) return;
+    if (url && f.slips.length < MAX_SLIPS) { f.slips.push(newSlip(url, null, 'queued')); rerenderFormKeepFocus(scope); runSlipQueue(scope); }
+  }
+  const msg = bad ? `เปิดรูปไม่ได้ ${bad} ไฟล์ ลองเลือกรูปอื่น` : files.length > room ? `แนบได้สูงสุด ${MAX_SLIPS} รูปต่อรายการ รูปที่เกินไม่ได้ถูกเพิ่ม` : '';
+  if (scope === 'edit') ui.sheetError = msg; else ui.addError = msg;
+  if (msg) rerenderFormKeepFocus(scope);
+}
+const formOf = (scope) => (scope === 'edit' ? editForm : addForm);
+function validateForm(f) {
+  const amount = toAmount(f.amountText);
+  if (amount === null) return { error: 'ใส่ยอดเงินที่มากกว่า 0 ก่อน' };
+  if (f.categoryId === null || !catById(f.categoryId)) return { error: 'เลือกหมวดหมู่ก่อน' };
+  if (!parseISO(f.date)) return { error: 'วันที่ไม่ถูกต้อง เลือกวันใหม่อีกครั้ง' };
+  if (f.slips.some(slipBusy)) return { error: 'กำลังอ่านยอดจากสลิปอยู่ รอให้เสร็จ หรือแตะ หยุดอ่าน ก่อนบันทึก' };
+  return { data: { amount, type: f.type, note: f.note.trim(), date: f.date, category_id: f.categoryId, slips: f.slips.map((x) => ({ uri: x.url, amount: x.amount })) } };
+}
+function insertTx(data) {
+  db.seq.t += 1;
+  db.transactions.push({ id: db.seq.t, ...data, created_at: new Date().toISOString() });
+}
+
+/* ---------- add ---------- */
+function renderAdd() {
+  let body = `<div class="seg" role="group" aria-label="วิธีเพิ่มรายการ"><button type="button" class="${ui.addMode === 'manual' ? 'on' : ''}" aria-pressed="${ui.addMode === 'manual'}" data-act="add-mode" data-mode="manual">กรอกเอง</button><button type="button" class="${ui.addMode === 'quick' ? 'on' : ''}" aria-pressed="${ui.addMode === 'quick'}" data-act="add-mode" data-mode="quick">พิมพ์รวดเดียว</button></div>`;
+  if (ui.addMode === 'manual') {
+    body += formHtml(addForm, 'add');
+    $('add-body').innerHTML = body;
+    $('add-actions').innerHTML = `${ui.addError ? notice('error', ui.addError) : ''}<button type="button" class="btn block" data-act="save-add">${icon('check')}บันทึก${addForm.type === 'INCOME' ? 'รายรับ' : 'รายจ่าย'}</button>`;
+    return;
+  }
+  body += `<div class="field"><label for="quick-text">พิมพ์ชื่อรายการตามด้วยราคา ต่อกันได้หลายรายการ</label>
+      <textarea id="quick-text" class="input" rows="3" maxlength="500" placeholder="เช่น กะเพรา 65 โค้ก 20 วิน 30" data-field="quickText">${esc(ui.quickText)}</textarea>
+      <p class="help">ทำงานในเครื่องทั้งหมด ไม่ส่งข้อมูลออกไปไหน เลือกหมวดหมู่จากคีย์เวิร์ดที่ตั้งไว้ในหน้าตั้งค่า ขึ้นต้นด้วย เมื่อวาน เพื่อลงเป็นของเมื่อวาน หรือใส่ + หน้ารายการเพื่อลงเป็นรายรับ</p></div>
+    <div id="quick-preview" class="stack"></div>`;
+  $('add-body').innerHTML = body;
+  renderQuickPreview();
+}
+function reparseQuick() {
+  const r = parseQuick(ui.quickText, db.categories, today());
+  const keepDate = ui.quickDateManual ? ui.quick.date : r.date;
+  ui.quick = { date: keepDate, rest: r.rest, items: r.items.map((it) => ({ note: it.note, amountText: String(it.amount), type: it.type, categoryId: it.categoryId })) };
+}
+function renderQuickPreview() {
+  const q = ui.quick, t = today(), y = shiftDay(t, -1);
+  let html = '';
+  if (q.items.length) {
+    const options = (selId) => ['EXPENSE', 'INCOME'].map((type) => `<optgroup label="${type === 'INCOME' ? 'รายรับ' : 'รายจ่าย'}">${db.categories.filter((c) => c.type === type).map((c) => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('');
+    html += `<div class="card"><div class="card-head"><h2>ตรวจก่อนบันทึก ${q.items.length} รายการ</h2></div>
+      ${q.items.map((it, i) => `<div class="q-item">
+          <input class="input" aria-label="ชื่อรายการที่ ${i + 1}" maxlength="80" value="${esc(it.note)}" data-qfield="note" data-i="${i}">
+          <input class="input num" aria-label="ยอดเงินรายการที่ ${i + 1}" inputmode="decimal" value="${esc(it.amountText)}" data-qfield="amountText" data-i="${i}">
+          <button type="button" class="icon-btn" data-act="quick-remove" data-i="${i}" aria-label="เอารายการที่ ${i + 1} ออก">${glyph('trash')}</button>
+          <select class="input" aria-label="หมวดหมู่รายการที่ ${i + 1}" data-qfield="categoryId" data-i="${i}">${options(it.categoryId)}</select>
+          <span class="q-type">${it.type === 'INCOME' ? 'รายรับ' : 'รายจ่าย'}</span>
+        </div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:0">')}
+      <div class="field"><label for="quick-date">วันที่ของทุกรายการ</label><div class="chips"><button type="button" class="chip ${q.date === t ? 'on' : ''}" aria-pressed="${q.date === t}" data-act="quick-date" data-date="${t}">วันนี้</button><button type="button" class="chip ${q.date === y ? 'on' : ''}" aria-pressed="${q.date === y}" data-act="quick-date" data-date="${y}">เมื่อวาน</button><input type="date" id="quick-date" class="input date" value="${esc(q.date)}" data-field="quickDate"></div></div>
+    </div>`;
+  } else if (ui.quickText.trim() !== '') {
+    html += notice('warn', 'ยังไม่พบรายการที่มีราคา พิมพ์ชื่อรายการตามด้วยตัวเลข เช่น กาแฟ 55');
+  }
+  if (q.rest && q.items.length) html += notice('info', `ส่วนที่ยังไม่มีราคาจะไม่ถูกบันทึก: ${q.rest}`);
+  $('quick-preview').innerHTML = html;
+  renderQuickActions();
+}
+function renderQuickActions() {
+  const q = ui.quick;
+  const sum = round2(q.items.reduce((s, it) => s + (it.type === 'EXPENSE' ? toAmount(it.amountText) || 0 : 0), 0));
+  const inc = round2(q.items.reduce((s, it) => s + (it.type === 'INCOME' ? toAmount(it.amountText) || 0 : 0), 0));
+  const label = q.items.length ? `บันทึก ${q.items.length} รายการ${sum ? ' จ่าย ' + fmtBaht(sum) : ''}${inc ? ' รับ ' + fmtBaht(inc) : ''}` : 'บันทึก';
+  $('add-actions').innerHTML = `${ui.addError ? notice('error', ui.addError) : ''}<button type="button" class="btn block" data-act="quick-save" ${q.items.length ? '' : 'disabled'}>${icon('check')}${esc(label)}</button>${q.items.length ? `<button type="button" class="btn ghost small" data-act="quick-clear">${icon('refresh')}ล้างแล้วพิมพ์ใหม่</button>` : ''}`;
+}
+
+/* ---------- history ---------- */
+function renderHistory() {
+  const h = ui.hist;
+  $('history-filters').innerHTML = `
+    <div class="field"><label for="hist-q">ค้นหาจากโน้ต</label><input id="hist-q" class="input" type="search" autocomplete="off" placeholder="เช่น กาแฟ" value="${esc(h.q)}" data-field="histQ"></div>
+    <div class="month-nav"><button type="button" class="icon-btn" data-act="hist-month" data-d="-1" aria-label="เดือนก่อนหน้า" ${h.month === null ? 'disabled' : ''}>${glyph('prev')}</button><b aria-live="polite">${h.month === null ? 'ทุกเดือน' : esc(fmtMonth(h.month))}</b><button type="button" class="icon-btn" data-act="hist-month" data-d="1" aria-label="เดือนถัดไป" ${h.month === null ? 'disabled' : ''}>${glyph('next')}</button><button type="button" class="chip ${h.month === null ? 'on' : ''}" aria-pressed="${h.month === null}" data-act="hist-all">ทุกเดือน</button></div>
+    <div class="chips scroll" role="group" aria-label="กรองตามหมวดหมู่"><button type="button" class="chip ${h.cat === null ? 'on' : ''}" aria-pressed="${h.cat === null}" data-act="hist-cat" data-id="">ทุกหมวด</button>${db.categories.map((c) => `<button type="button" class="chip ${h.cat === c.id ? 'on' : ''}" aria-pressed="${h.cat === c.id}" data-act="hist-cat" data-id="${c.id}"><span class="dot" style="background:${safeColor(c.color)}"></span>${esc(c.name)}</button>`).join('')}</div>`;
+  renderHistoryList();
+}
+function historyRows() {
+  const h = ui.hist, q = h.q.trim().toLowerCase();
+  return db.transactions.filter((t) => (h.month === null || inMonth(t, h.month)) && (h.cat === null || t.category_id === h.cat) && (q === '' || (t.note || '').toLowerCase().includes(q))).sort(byNewest);
+}
+function renderHistoryList() {
+  const rows = historyRows();
+  if (rows.length === 0) {
+    $('history-list').innerHTML = `<div class="empty">${icon('search')}<b>ไม่พบรายการ</b><span>ลองเปลี่ยนคำค้น เดือน หรือหมวดหมู่</span></div>`;
+    return;
+  }
+  const spent = sumOf(rows.filter((t) => t.type === 'EXPENSE')), income = sumOf(rows.filter((t) => t.type === 'INCOME'));
+  let html = `<div class="hist-sum num">${rows.length} รายการ จ่าย ${fmtBaht(spent)}${income ? ' รับ ' + fmtBaht(income) : ''}</div>`;
+  const days = [...new Set(rows.map((t) => t.date))];
+  for (const day of days) {
+    const dayRows = rows.filter((x) => x.date === day), dOut = sumOf(dayRows.filter((x) => x.type === 'EXPENSE')), dIn = sumOf(dayRows.filter((x) => x.type === 'INCOME'));
+    html += `<div class="card day-card"><div class="day-head"><span>${esc(relDay(day))}</span><span class="num">${dOut ? 'จ่าย ' + fmtBaht(dOut) : ''}${dOut && dIn ? ' | ' : ''}${dIn ? 'รับ ' + fmtBaht(dIn) : ''}</span></div>${dayRows.map((t) => `<div class="hist-row">${rowHtml(t, false)}</div>`).join('')}</div>`;
+  }
+  $('history-list').innerHTML = html;
+}
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  const month = monthNow(), own = db.budgets.find((b) => b.month === month), eff = budgetFor(month);
+  const months = [...new Set([month, ...db.transactions.map((t) => t.date.slice(0, 7))])].sort().reverse();
+  if (!months.includes(ui.csvMonth)) ui.csvMonth = month;
+  const noteHtml = (n) => (n ? notice(n.tone, n.text) : '');
+  $('settings-body').innerHTML = `
+  <div class="card"><h2>งบประมาณรายเดือน</h2>
+    <p class="help">${eff !== null ? `งบ${esc(fmtMonth(month))} คือ ${fmtBaht(eff)}${own ? '' : ' (ใช้ต่อจากเดือนก่อน)'} และจะใช้ต่อในเดือนถัดไปจนกว่าจะตั้งใหม่` : 'ตั้งงบเพื่อให้หน้าแรกบอกว่าใช้ไปกี่เปอร์เซ็นต์และเหลือเท่าไร'}</p>
+    <div class="field"><label for="budget-input">งบของ${esc(fmtMonth(month))} (บาท)</label><div class="inline"><input id="budget-input" class="input num" inputmode="decimal" autocomplete="off" placeholder="เช่น 15000" maxlength="12" value="${own ? esc(String(own.limit_amount)) : ''}"><button type="button" class="btn small" data-act="save-budget">บันทึกงบ</button></div></div>
+    ${own ? '<div><button type="button" class="btn ghost small" data-act="clear-budget">ลบงบของเดือนนี้</button></div>' : ''}${noteHtml(ui.budgetNote)}</div>
+
+  <div class="card"><h2>ธีมสี</h2>
+    <p class="help">เปลี่ยนสีพื้น ปุ่ม และสีที่ใช้เลือก สีของหมวดหมู่ กราฟ และสถานะงบยังเหมือนเดิมทุกธีม</p>
+    <div class="theme-grid" role="group" aria-label="ธีมสี">${THEMES.map(([id, name, emblem]) => `<button type="button" class="theme ${id === themeId() ? 'on' : ''}" data-theme="${id}" data-act="set-theme" data-id="${id}" aria-pressed="${id === themeId()}"><span class="theme-demo" aria-hidden="true"><b></b><i style="background:var(--a1)"></i><i style="background:var(--a2)"></i><i style="background:var(--a3)"></i></span><span class="theme-name"><span><span aria-hidden="true">${emblem}</span> ${name}</span>${id === themeId() ? '<small>ใช้อยู่</small>' : ''}</span></button>`).join('')}</div>
+    <div class="field"><span class="label" id="glass-label">พื้นผิว</span>
+      <div class="chips" role="group" aria-labelledby="glass-label">${SURFACES.map(([id, name]) => `<button type="button" class="chip ${id === surfaceId() ? 'on' : ''}" aria-pressed="${id === surfaceId()}" data-act="set-surface" data-v="${id}">${name}</button>`).join('')}</div>
+      <p class="help">หยดน้ำ ขอบแผ่นกระจกบิดภาพข้างหลังเหมือนมองผ่านหยดน้ำ กินแรงเครื่องที่สุด กระจกฝ้า เบลอสิ่งที่อยู่ข้างหลัง โปร่งแสง ไม่เบลอ เบาเครื่องกว่า ทึบ คือพื้นเรียบแบบเดิม</p></div></div>
+
+  <div class="card"><div class="card-head"><h2>หมวดหมู่</h2><button type="button" class="btn secondary small" data-act="new-cat">${icon('add')}เพิ่มหมวด</button></div>
+    <p class="help">แตะหมวดเพื่อแก้ชื่อ สี ไอคอน และคีย์เวิร์ดที่ใช้จัดหมวดอัตโนมัติ</p>${noteHtml(ui.catNote)}
+    <div class="divide">${db.categories.map((c) => `<button type="button" class="cat-row" data-act="edit-cat" data-id="${c.id}" aria-label="แก้ไขหมวด ${esc(c.name)}"><span class="ico sm" style="background:${safeColor(c.color)}">${icon(c.icon)}</span><span class="row-body"><span class="row-title">${esc(c.name)} <span class="cap">${c.type === 'INCOME' ? 'รายรับ' : 'รายจ่าย'}</span></span><span class="kw">${c.keywords ? esc(c.keywords) : 'ยังไม่มีคีย์เวิร์ด'}</span></span>${glyph('next')}</button>`).join('')}</div></div>
+
+  <div class="card"><h2>ส่งออก CSV</h2>
+    <div class="field"><label for="csv-month">เดือนที่จะส่งออก</label><div class="inline"><select id="csv-month" class="input" data-field="csvMonth">${months.map((m) => `<option value="${m}" ${m === ui.csvMonth ? 'selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select><button type="button" class="btn small" data-act="export-csv">${icon('download')}ส่งออก</button></div></div></div>
+
+  <div class="card"><h2>สำรองและกู้คืนข้อมูล</h2>
+    <p class="help">ไฟล์สำรองเป็น JSON เก็บหมวดหมู่ รายการ งบ และรูปสลิปทั้งหมด การนำเข้าจะแทนที่ข้อมูลเดิมทั้งหมด</p>
+    <div class="chips"><button type="button" class="btn small" data-act="backup">${icon('download')}สำรองข้อมูล</button><label class="btn secondary small file-btn">${icon('upload')}นำเข้าไฟล์สำรอง<input type="file" accept=".json,application/json" data-file="restore" aria-label="เลือกไฟล์สำรอง JSON เพื่อนำเข้า"></label></div>
+    ${ui.pendingRestore ? `<div class="notice warn">${icon('warning')}<p>ไฟล์นี้มี ${ui.pendingRestore.transactions.length} รายการ ${ui.pendingRestore.categories.length} หมวดหมู่${ui.pendingRestore.skipped ? ` (ข้าม ${ui.pendingRestore.skipped} รายการที่ข้อมูลไม่ครบ)` : ''} ถ้านำเข้า ข้อมูลในเครื่องตอนนี้จะถูกแทนที่ทั้งหมด</p></div><div class="chips"><button type="button" class="btn danger small" data-act="confirm-restore">นำเข้าและแทนที่ข้อมูลเดิม</button><button type="button" class="btn ghost small" data-act="cancel-restore">ยกเลิก</button></div>` : ''}${noteHtml(ui.backupNote)}</div>
+
+  <div class="card"><h2>ข้อมูลตัวอย่าง</h2>
+    <div class="chips"><button type="button" class="btn secondary small" data-act="clear-sample">ล้างรายการทั้งหมด</button><button type="button" class="btn ghost small" data-act="reload-sample">${icon('refresh')}โหลดข้อมูลตัวอย่างใหม่</button></div></div>
+
+  <div class="card"><div class="brand">${logoSvg(48)}<div><h2>จดรายจ่าย</h2><span class="cap">${APP ? 'รุ่น 1.0.0 ทำงานในเครื่อง ไม่ต่ออินเทอร์เน็ต' : 'เว็บตัวอย่างก่อนทำเป็นแอป Android'}</span></div></div>
+    <p class="help">${APP ? 'ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น ถ้าลบแอปหรือล้างข้อมูลแอป ข้อมูลจะหายไปด้วย ควรสำรองข้อมูลเป็นระยะ' : `ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น${storageOk ? '' : ' (เบราว์เซอร์นี้ไม่ให้บันทึก ข้อมูลจะหายเมื่อปิดหน้า)'} แอป Android จริงจะเก็บในเครื่อง`} ตัวอ่านสลิปคือ Tesseract (สัญญาอนุญาต Apache 2.0)</p>
+    <div><button type="button" class="btn secondary small" data-act="show-welcome">ดูหน้าต้อนรับอีกครั้ง</button></div></div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(kind) {
+  ui.sheet = kind; ui.sheetError = ''; ui.confirmDelete = false;
+  renderSheet();
+  $('sheet').hidden = false;
+  $('sheet').querySelector('[data-act="close-sheet"]').focus();
+}
+function closeSheet() {
+  if (editForm && reader.abort) reader.abort.abort();
+  ui.sheet = null; editForm = null; ui.catForm = null; ui.exportText = null;
+  $('sheet').hidden = true;
+  render();
+}
+function renderSheet() {
+  const err = ui.sheetError ? notice('error', ui.sheetError) : '';
+  if (ui.sheet === 'edit' && editForm) {
+    $('sheet-title').textContent = 'รายละเอียดรายการ';
+    $('sheet-body').innerHTML = formHtml(editForm, 'edit');
+    $('sheet-foot').innerHTML = `${err}<button type="button" class="btn block" data-act="save-edit">${icon('check')}บันทึกการแก้ไข</button><button type="button" class="btn danger small" data-act="delete-tx">${icon('trash')}ลบรายการนี้</button>`;
+  } else if (ui.sheet === 'cat' && ui.catForm) {
+    const f = ui.catForm, used = f.id === null ? 0 : db.transactions.filter((t) => t.category_id === f.id).length;
+    $('sheet-title').textContent = f.id === null ? 'เพิ่มหมวดหมู่' : 'แก้ไขหมวดหมู่';
+    $('sheet-body').innerHTML = `
+      <div class="field"><label for="cat-name">ชื่อหมวด</label><input id="cat-name" class="input" maxlength="24" autocomplete="off" placeholder="เช่น สุขภาพ" value="${esc(f.name)}" data-cfield="name"></div>
+      <div class="field"><span class="label">ใช้กับ</span><div class="seg" role="group" aria-label="ประเภทของหมวด"><button type="button" class="${f.type === 'EXPENSE' ? 'on' : ''}" aria-pressed="${f.type === 'EXPENSE'}" data-act="cat-type" data-type="EXPENSE" ${used || f.locked ? 'disabled' : ''}>รายจ่าย</button><button type="button" class="${f.type === 'INCOME' ? 'on' : ''}" aria-pressed="${f.type === 'INCOME'}" data-act="cat-type" data-type="INCOME" ${used || f.locked ? 'disabled' : ''}>รายรับ</button></div>${used || f.locked ? `<p class="help">${f.locked ? 'หมวดสำรองเปลี่ยนประเภทไม่ได้' : `มี ${used} รายการใช้หมวดนี้อยู่ จึงเปลี่ยนประเภทไม่ได้`}</p>` : ''}</div>
+      <div class="field"><label for="cat-keywords">คีย์เวิร์ดสำหรับจัดหมวดอัตโนมัติ คั่นด้วยลูกน้ำ</label><textarea id="cat-keywords" class="input" rows="3" maxlength="300" placeholder="เช่น ยา,หมอ,คลินิก" data-cfield="keywords">${esc(f.keywords)}</textarea><p class="help">ตอนพิมพ์รวดเดียว ถ้าชื่อรายการมีคำเหล่านี้ จะถูกจัดเข้าหมวดนี้ คำที่ยาวกว่าชนะคำที่สั้นกว่า</p></div>
+      <div class="field"><span class="label" id="cat-color-label">สี</span><div class="swatches" role="group" aria-labelledby="cat-color-label">${PALETTE.map((c) => `<button type="button" class="swatch ${c === f.color ? 'on' : ''}" aria-pressed="${c === f.color}" aria-label="สี ${c}" data-act="cat-color" data-color="${c}"><i style="background:${c}"></i></button>`).join('')}</div></div>
+      <div class="field"><span class="label" id="cat-icon-label">ไอคอน</span><div class="icon-grid" role="group" aria-labelledby="cat-icon-label">${Object.keys(ICONS).map((n) => `<button type="button" class="icon-choice ${n === f.icon ? 'on' : ''}" style="${n === f.icon ? 'background:' + safeColor(f.color) : ''}" aria-pressed="${n === f.icon}" aria-label="ไอคอน ${n}" data-act="cat-icon" data-icon="${n}">${icon(n)}</button>`).join('')}</div></div>`;
+    $('sheet-foot').innerHTML = `${err}<button type="button" class="btn block" data-act="save-cat">${icon('check')}${f.id === null ? 'เพิ่มหมวดหมู่' : 'บันทึกหมวดหมู่'}</button>${f.id !== null ? (f.locked ? '<p class="help">หมวดสำรองลบไม่ได้ เพราะใช้รับรายการของหมวดที่ถูกลบ</p>' : `<button type="button" class="btn danger small" data-act="delete-cat">${icon('trash')}${ui.confirmDelete ? `แตะอีกครั้งเพื่อลบ${used ? ` และย้าย ${used} รายการไปหมวดสำรอง` : ''}` : 'ลบหมวดนี้'}</button>`) : ''}`;
+  } else if (ui.sheet === 'export' && ui.exportText) {
+    $('sheet-title').textContent = ui.exportText.filename;
+    $('sheet-body').innerHTML = `${notice('info', 'หน้าเว็บตัวอย่างบันทึกไฟล์ลงเครื่องไม่ได้ในตอนนี้ คัดลอกเนื้อหาไปวางในไฟล์เองได้ แอป Android จริงจะเปิดหน้าต่างแชร์หรือบันทึกไฟล์ของเครื่องให้')}
+      <div class="field"><label for="export-text">เนื้อหาไฟล์</label><textarea id="export-text" class="input" rows="14" readonly style="font-family:ui-monospace,monospace;font-size:13px;white-space:pre">${esc(ui.exportText.text)}</textarea></div>`;
+    $('sheet-foot').innerHTML = `<button type="button" class="btn block" data-act="copy-export">${icon('copy')}คัดลอกเนื้อหา</button>`;
+  }
+}
+
+/* ---------- files ---------- */
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่ได้ ลองเลือกรูปอื่น'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('ไฟล์นี้ไม่ใช่รูปที่เปิดได้ ลองเลือกรูปอื่น'));
+      img.onload = () => {
+        const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function saveFile(filename, text) {
+  if (APP && window.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'save-file', filename, text }));
+    toast(`เตรียมไฟล์ ${filename} แล้ว เลือกที่เก็บหรือแอปที่จะส่งต่อได้เลย`, 'info');
+    return;
+  }
+  if (downloadsApi) {
+    try {
+      await downloadsApi.save({ filename, data: text });
+      toast(`บันทึกไฟล์ ${filename} แล้ว`);
+      return;
+    } catch (e) {
+      const code = e && e.code;
+      if (code === 'declined') { toast('ยกเลิกการบันทึกไฟล์', 'info'); return; }
+      if (code === 'rate_limited') { toast('มีหน้าต่างบันทึกไฟล์เปิดค้างอยู่ ปิดก่อนแล้วลองใหม่', 'warn'); return; }
+    }
+  }
+  ui.exportText = { filename, text };
+  openSheet('export');
+}
+
+/* ---------- render + events ---------- */
+function render() {
+  for (const name of ['home', 'add', 'history', 'report', 'settings']) $('screen-' + name).hidden = ui.tab !== name;
+  document.querySelectorAll('.tabs button').forEach((b) => { if (b.dataset.tab === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (ui.tab === 'home') renderHome();
+  else if (ui.tab === 'add') renderAdd();
+  else if (ui.tab === 'history') renderHistory();
+  else if (ui.tab === 'report') renderReport();
+  else renderSettings();
+  renderWelcome();
+}
+function rerenderForm(scope) {
+  if (scope === 'edit') renderSheet(); else renderAdd();
+}
+
+const actions = {
+  tab(d) { ui.tab = d.tab; ui.addError = ''; ui.budgetNote = ui.catNote = ui.backupNote = null; render(); $('main').scrollTop = 0; },
+  chart(d) { ui.chart = d.mode; renderReport(); const again = document.querySelector(`[data-act="chart"][data-mode="${d.mode}"]`); if (again) again.focus({ preventScroll: true }); },
+  'chart-sel'(d) { const id = +d.id; ui.chartSel = ui.chartSel === id ? null : id; renderReport(); const again = document.querySelector(`.bar-row[data-id="${id}"]`); if (again) again.focus({ preventScroll: true }); },
+  'cmp-month'(d) { ui.reportMonth = d.m; ui.chartSel = null; renderReport(); const again = document.querySelector(`.cmp-col[data-m="${d.m}"]`); if (again) again.focus({ preventScroll: true }); },
+  'cmp-table'() { ui.cmpTable = !ui.cmpTable; renderReport(); const again = document.querySelector('[data-act="cmp-table"]'); if (again) again.focus({ preventScroll: true }); },
+  'report-month'(d) { ui.reportMonth = shiftMonth(ui.reportMonth || monthNow(), +d.d); ui.chartSel = null; renderReport(); const again = document.querySelector(`[data-act="report-month"][data-d="${d.d}"]:not([disabled])`) || document.querySelector('[data-act="report-month"]'); if (again) again.focus({ preventScroll: true }); },
+  'report-now'() { ui.reportMonth = monthNow(); ui.chartSel = null; renderReport(); const again = document.querySelector('[data-act="report-month"]'); if (again) again.focus({ preventScroll: true }); },
+  'report-type'(d) { ui.reportType = d.v === 'INCOME' ? 'INCOME' : 'EXPENSE'; ui.chartSel = null; renderReport(); const again = document.querySelector(`[data-act="report-type"][data-v="${ui.reportType}"]`); if (again) again.focus({ preventScroll: true }); },
+  'home-fav'(d) {
+    const v = topFavorites(db.transactions, 'EXPENSE', 4)[+d.i];
+    if (!v) return;
+    addForm = { ...blankForm('EXPENSE'), amountText: String(v.amount), note: v.note, categoryId: v.category_id };
+    ui.tab = 'add'; ui.addMode = 'manual'; ui.addError = ''; render(); $('main').scrollTop = 0;
+  },
+  'toast-action'() { const run = toastRun; toastRun = null; clearTimeout(toastTimer); $('toast').hidden = true; if (run) run(); },
+  'welcome-go'(d) {
+    if (d.keep === '0') { db.transactions = []; db.budgets = []; db.seq.t = 0; db.seq.b = 0; db.sample = false; addForm = blankForm(); }   // the sample budget goes with the sample entries
+    db.welcomed = true; saveDb(); ui.welcome = false; ui.tab = 'home'; render(); $('main').scrollTop = 0;
+    const first = document.querySelector('.tabs button'); if (first) first.focus({ preventScroll: true });
+  },
+  'show-welcome'() { ui.welcome = true; ui.welcomeFresh = false; render(); },
+  'add-mode'(d) { ui.addMode = d.mode; ui.addError = ''; renderAdd(); },
+  'set-type'(d) { const f = formOf(d.scope); f.type = d.type; const c = catById(f.categoryId); if (!c || c.type !== f.type) f.categoryId = null; rerenderForm(d.scope); },
+  'pick-cat'(d) { formOf(d.scope).categoryId = +d.id; ui.addError = ''; ui.sheetError = ''; rerenderForm(d.scope); },
+  'set-date'(d) { formOf(d.scope).date = d.date; rerenderForm(d.scope); },
+  fav(d) { const v = topFavorites(db.transactions, addForm.type, 6)[+d.i]; if (!v) return; addForm.amountText = String(v.amount); addForm.note = v.note; addForm.categoryId = v.category_id; ui.addError = ''; renderAdd(); },
+  'remove-slip'(d) {
+    const f = formOf(d.scope), i = f ? f.slips.findIndex((x) => x.id === +d.id) : -1;
+    if (i < 0) return;
+    f.slips.splice(i, 1);
+    if (!f.slips.some((x) => x.status === 'failed')) f.readError = '';
+    syncAmount(f); ui.addError = ''; ui.sheetError = ''; rerenderForm(d.scope);
+  },
+  'read-slip'(d) {
+    const f = formOf(d.scope);
+    if (!f) return;
+    for (const x of f.slips) if (!slipBusy(x) && (d.id ? x.id === +d.id : x.status === 'failed')) x.status = 'queued';
+    f.readError = ''; f.slipNote = '';
+    rerenderForm(d.scope); runSlipQueue(d.scope);
+  },
+  'read-claude'(d) { readWithClaude(d.scope); },
+  'stop-read'(d) {
+    const f = formOf(d.scope);
+    if (!f) return;
+    if (reader.abort) reader.abort.abort();
+    for (const x of f.slips) if (slipBusy(x)) { x.status = x.amount !== null ? 'manual' : 'idle'; x.job = null; }
+    rerenderForm(d.scope);
+  },
+  'use-amount'(d) {
+    const f = formOf(d.scope), x = f ? f.slips.find((y) => y.id === +d.id) : null;
+    if (!x) return;
+    x.amount = +d.v; x.amountText = String(+d.v); x.typed = true;
+    syncAmount(f); ui.addError = ''; ui.sheetError = ''; rerenderForm(d.scope);
+  },
+  'use-slip-total'(d) {
+    const f = formOf(d.scope), total = f ? slipTotal(f.slips) : null;
+    if (total === null) return;
+    f.amountText = String(total); f.autoAmount = total; ui.addError = ''; ui.sheetError = ''; rerenderForm(d.scope);
+  },
+  'view-slip'(d) {
+    const f = formOf(d.scope), x = f ? f.slips.find((y) => y.id === +d.id) : null;
+    if (!x) return;
+    $('viewer-img').src = x.url; $('viewer').hidden = false; $('viewer').querySelector('button').focus();
+  },
+  'close-viewer'() { $('viewer').hidden = true; $('viewer-img').removeAttribute('src'); },
+  'save-add'() {
+    const r = validateForm(addForm);
+    if (r.error) { ui.addError = r.error; renderAdd(); return; }
+    insertTx(r.data); saveDb();
+    if (storageOk) toast(`บันทึกแล้ว ${r.data.type === 'INCOME' ? 'รายรับ' : 'รายจ่าย'} ${fmtBaht(r.data.amount)}`);
+    else toast('บันทึกแล้ว แต่พื้นที่เก็บของเบราว์เซอร์เต็ม รายการนี้จะหายเมื่อปิดหน้านี้ ลองลบรูปสลิปเก่าออกบ้าง', 'warn');
+    addForm = { ...blankForm(addForm.type), categoryId: addForm.categoryId, date: addForm.date };
+    ui.addError = ''; renderAdd(); $('main').scrollTop = 0;
+  },
+  'quick-remove'(d) { ui.quick.items.splice(+d.i, 1); renderQuickPreview(); },
+  'quick-date'(d) { ui.quick.date = d.date; ui.quickDateManual = true; renderQuickPreview(); },
+  'quick-clear'() { ui.quickText = ''; ui.quickDateManual = false; ui.addError = ''; reparseQuick(); renderAdd(); },
+  'quick-save'() {
+    const q = ui.quick, ready = [];
+    if (!parseISO(q.date)) { ui.addError = 'วันที่ไม่ถูกต้อง เลือกวันใหม่อีกครั้ง'; renderQuickActions(); return; }
+    for (let i = 0; i < q.items.length; i += 1) {
+      const it = q.items[i], amount = toAmount(it.amountText);
+      if (amount === null) { ui.addError = `รายการที่ ${i + 1}: ใส่ยอดเงินที่มากกว่า 0`; renderQuickActions(); return; }
+      const c = catById(it.categoryId) || fallbackCat(it.type);
+      ready.push({ amount, type: c ? c.type : it.type, note: it.note.trim(), date: q.date, category_id: c ? c.id : null, slips: [] });
+    }
+    if (!ready.length) return;
+    ready.forEach(insertTx); saveDb();
+    toast(`บันทึกแล้ว ${ready.length} รายการ`);
+    ui.quickText = ''; ui.quickDateManual = false; ui.addError = ''; reparseQuick(); renderAdd();
+  },
+  'open-tx'(d) {
+    const t = db.transactions.find((x) => x.id === +d.id);
+    if (!t) return;
+    editForm = { ...blankForm(t.type), id: t.id, amountText: String(t.amount), categoryId: t.category_id, note: t.note || '', date: t.date, slips: t.slips.map((x) => newSlip(x.uri, x.amount, x.amount !== null ? 'saved' : 'idle')) };
+    syncAmount(editForm);
+    openSheet('edit');
+  },
+  'close-sheet'() { closeSheet(); },
+  'save-edit'() {
+    const r = validateForm(editForm), t = db.transactions.find((x) => x.id === editForm.id);
+    if (r.error) { ui.sheetError = r.error; renderSheet(); return; }
+    if (t) Object.assign(t, r.data);
+    saveDb(); closeSheet();
+    if (storageOk) toast('บันทึกการแก้ไขแล้ว');
+    else toast('แก้ไขแล้ว แต่พื้นที่เก็บของเบราว์เซอร์เต็ม การแก้ไขนี้จะหายเมื่อปิดหน้านี้ ลองลบรูปสลิปเก่าออกบ้าง', 'warn');
+  },
+  'delete-tx'() {
+    const at = db.transactions.findIndex((x) => x.id === editForm.id);
+    if (at < 0) { closeSheet(); return; }
+    const [gone] = db.transactions.splice(at, 1);
+    saveDb(); closeSheet();
+    toast(`ลบ ${gone.note ? `"${gone.note}" ` : ''}${fmtBaht(gone.amount)} แล้ว`, 'info', { label: 'เลิกทำ', run() {
+      if (db.transactions.some((x) => x.id === gone.id)) return;
+      db.transactions.splice(Math.min(at, db.transactions.length), 0, gone);
+      saveDb(); render(); toast('นำรายการกลับมาแล้ว');
+    } });
+  },
+  'hist-month'(d) { if (ui.hist.month !== null) { ui.hist.month = shiftMonth(ui.hist.month, +d.d); renderHistory(); } },
+  'hist-all'() { ui.hist.month = ui.hist.month === null ? monthNow() : null; renderHistory(); },
+  'hist-cat'(d) { ui.hist.cat = d.id === '' ? null : +d.id; renderHistory(); },
+  'save-budget'() {
+    const amount = toAmount($('budget-input').value), month = monthNow();
+    if (amount === null) { ui.budgetNote = { tone: 'error', text: 'ใส่งบเป็นตัวเลขที่มากกว่า 0' }; renderSettings(); return; }
+    const own = db.budgets.find((b) => b.month === month);
+    if (own) own.limit_amount = amount; else { db.seq.b += 1; db.budgets.push({ id: db.seq.b, month, limit_amount: amount }); }
+    saveDb(); ui.budgetNote = { tone: 'success', text: `ตั้งงบ${fmtMonth(month)}เป็น ${fmtBaht(amount)} แล้ว` }; renderSettings();
+  },
+  'clear-budget'() { db.budgets = db.budgets.filter((b) => b.month !== monthNow()); saveDb(); ui.budgetNote = { tone: 'info', text: 'ลบงบของเดือนนี้แล้ว' }; renderSettings(); },
+  'new-cat'() { const used = new Set(db.categories.map((c) => c.color)); ui.catForm = { id: null, name: '', type: 'EXPENSE', color: PALETTE.find((c) => !used.has(c)) || PALETTE[0], icon: 'pricetag', keywords: '', locked: false }; openSheet('cat'); },
+  'edit-cat'(d) { const c = catById(+d.id); if (!c) return; ui.catForm = { ...c }; openSheet('cat'); },
+  'cat-type'(d) { ui.catForm.type = d.type; renderSheet(); },
+  'cat-color'(d) { ui.catForm.color = d.color; renderSheet(); },
+  'cat-icon'(d) { ui.catForm.icon = d.icon; renderSheet(); },
+  'save-cat'() {
+    const f = ui.catForm, name = f.name.trim();
+    if (name === '') { ui.sheetError = 'ใส่ชื่อหมวดก่อน'; renderSheet(); return; }
+    if (db.categories.some((c) => c.name === name && c.id !== f.id)) { ui.sheetError = `มีหมวด "${name}" อยู่แล้ว`; renderSheet(); return; }
+    const keywords = f.keywords.split(',').map((w) => w.trim()).filter(Boolean).join(',');
+    if (f.id === null) { db.seq.c += 1; db.categories.push({ id: db.seq.c, name, icon: f.icon, color: f.color, keywords, type: f.type, locked: false }); }
+    else Object.assign(catById(f.id), { name, icon: f.icon, color: f.color, keywords, type: f.type });
+    saveDb(); ui.catNote = { tone: 'success', text: f.id === null ? `เพิ่มหมวด "${name}" แล้ว` : `บันทึกหมวด "${name}" แล้ว` }; closeSheet();
+  },
+  'delete-cat'() {
+    const f = ui.catForm;
+    if (!ui.confirmDelete) { ui.confirmDelete = true; renderSheet(); return; }
+    const target = db.categories.find((c) => c.locked && c.type === f.type && c.id !== f.id);
+    if (!target) { ui.sheetError = 'ไม่พบหมวดสำรองสำหรับรับรายการ จึงลบไม่ได้'; renderSheet(); return; }
+    let moved = 0;
+    db.transactions.forEach((t) => { if (t.category_id === f.id) { t.category_id = target.id; moved += 1; } });
+    db.categories = db.categories.filter((c) => c.id !== f.id);
+    if (ui.hist.cat === f.id) ui.hist.cat = null;
+    saveDb(); ui.catNote = { tone: 'info', text: `ลบหมวด "${f.name}" แล้ว${moved ? ` ย้าย ${moved} รายการไปหมวด "${target.name}"` : ''}` }; closeSheet();
+  },
+  'export-csv'() {
+    const rows = db.transactions.filter((t) => inMonth(t, ui.csvMonth)).sort(byNewest);
+    if (!rows.length) { toast(`${fmtMonth(ui.csvMonth)}ยังไม่มีรายการให้ส่งออก`, 'warn'); return; }
+    saveFile(`expenses_${ui.csvMonth}.csv`, buildCsv(rows, db.categories));
+  },
+  backup() {
+    const data = { app: 'jod-raijai', schema: 1, exported_at: new Date().toISOString(), categories: db.categories, transactions: db.transactions, budgets: db.budgets };
+    saveFile(`jod-raijai-backup_${today()}.json`, JSON.stringify(data, null, 2));
+  },
+  'confirm-restore'() {
+    const r = ui.pendingRestore;
+    if (!r) return;
+    db = { categories: r.categories, transactions: r.transactions, budgets: r.budgets, seq: { c: Math.max(0, ...r.categories.map((c) => c.id)), t: r.transactions.length, b: r.budgets.length }, sample: false, theme: themeId(), surface: surfaceId(), welcomed: db.welcomed };
+    saveDb(); ui.pendingRestore = null; ui.hist.cat = null; ui.chartSel = null; addForm = blankForm();
+    ui.backupNote = { tone: 'success', text: `นำเข้าแล้ว ${r.transactions.length} รายการ ${r.categories.length} หมวดหมู่` }; renderSettings();
+  },
+  'cancel-restore'() { ui.pendingRestore = null; renderSettings(); },
+  'set-surface'(d) {
+    if (!SURFACES.some((x) => x[0] === d.v)) return;
+    db.surface = d.v; saveDb(); applyTheme(); renderSettings();
+    const again = document.querySelector(`[data-act="set-surface"][data-v="${d.v}"]`);
+    if (again) again.focus({ preventScroll: true });
+  },
+  'set-theme'(d) {
+    if (!THEMES.some((t) => t[0] === d.id)) return;
+    db.theme = d.id; saveDb(); applyTheme(); renderSettings();
+    const again = document.querySelector(`.theme[data-id="${d.id}"]`);
+    if (again) again.focus({ preventScroll: true });
+  },
+  'clear-sample'() { db.transactions = []; db.seq.t = 0; db.sample = false; saveDb(); toast('ล้างรายการทั้งหมดแล้ว หมวดหมู่และงบยังอยู่', 'info'); render(); },
+  'reload-sample'() { db = Object.assign(seed(), { theme: db.theme, surface: db.surface, welcomed: db.welcomed }); saveDb(); ui.hist = { month: monthNow(), cat: null, q: '' }; ui.chartSel = null; addForm = blankForm(); toast('โหลดข้อมูลตัวอย่างใหม่แล้ว', 'info'); render(); },
+  'copy-export'() {
+    const box = $('export-text'), done = () => toast('คัดลอกแล้ว');
+    const fallback = () => { box.focus(); box.select(); toast('เลือกข้อความทั้งหมดไว้ให้แล้ว กดคัดลอกจากเมนูของเครื่อง', 'info'); };
+    try { navigator.clipboard.writeText(ui.exportText.text).then(done, fallback); } catch (e) { fallback(); }
+  },
+};
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = actions[el.dataset.act];
+  if (fn) fn(el.dataset);
+});
+
+document.addEventListener('input', (ev) => {
+  const el = ev.target, d = el.dataset;
+  if (d.field === 'amountText') {
+    const clean = cleanAmount(el.value);
+    if (clean !== el.value) el.value = clean;
+    formOf(d.scope).amountText = clean;
+    refreshSlipParts(formOf(d.scope), d.scope, null);
+  } else if (d.sfield === 'amount') {
+    const f = formOf(d.scope), x = f ? f.slips.find((y) => y.id === +d.id) : null;
+    if (!x) return;
+    const clean = cleanAmount(el.value);
+    if (clean !== el.value) el.value = clean;
+    x.amountText = clean; x.amount = toAmount(clean); x.typed = clean !== '';
+    if (!slipBusy(x)) x.status = x.amount !== null ? 'manual' : 'empty';
+    syncAmount(f); ui.addError = ''; ui.sheetError = '';
+    refreshSlipParts(f, d.scope, x);
+  } else if (d.field === 'note') {
+    formOf(d.scope).note = el.value;
+  } else if (d.field === 'quickText') {
+    ui.quickText = el.value; ui.addError = ''; reparseQuick(); renderQuickPreview();
+  } else if (d.field === 'histQ') {
+    ui.hist.q = el.value; renderHistoryList();
+  } else if (d.qfield === 'note') {
+    ui.quick.items[+d.i].note = el.value;
+  } else if (d.qfield === 'amountText') {
+    const clean = cleanAmount(el.value);
+    if (clean !== el.value) el.value = clean;
+    ui.quick.items[+d.i].amountText = clean; ui.addError = ''; renderQuickActions();
+  } else if (d.cfield && ui.catForm) {
+    ui.catForm[d.cfield] = el.value;
+  }
+});
+
+document.addEventListener('change', (ev) => {
+  const el = ev.target, d = el.dataset;
+  if (d.field === 'date') {
+    if (parseISO(el.value)) { formOf(d.scope).date = el.value; rerenderForm(d.scope); }
+  } else if (d.field === 'quickDate') {
+    if (parseISO(el.value)) { ui.quick.date = el.value; ui.quickDateManual = true; renderQuickPreview(); }
+  } else if (d.field === 'csvMonth') {
+    ui.csvMonth = el.value;
+  } else if (d.qfield === 'categoryId') {
+    const c = catById(+el.value), it = ui.quick.items[+d.i];
+    if (c && it) { it.categoryId = c.id; it.type = c.type; renderQuickPreview(); }
+  } else if (d.file === 'slip') {
+    const files = Array.from(el.files || []);
+    if (files.length) addSlipFiles(d.scope, files);
+  } else if (d.file === 'restore') {
+    const file = el.files && el.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onerror = () => { ui.backupNote = { tone: 'error', text: 'อ่านไฟล์ไม่ได้ ลองเลือกไฟล์อีกครั้ง' }; renderSettings(); };
+    reader.onload = () => {
+      try { ui.pendingRestore = normalizeBackup(JSON.parse(String(reader.result))); ui.backupNote = null; }
+      catch (e) { ui.pendingRestore = null; ui.backupNote = { tone: 'error', text: e instanceof SyntaxError ? 'ไฟล์นี้ไม่ใช่ JSON ที่อ่านได้' : e.message }; }
+      renderSettings();
+    };
+    reader.readAsText(file);
+  }
+});
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  if (!$('viewer').hidden) actions['close-viewer']();
+  else if (!$('sheet').hidden) closeSheet();
+});
+
+/* a form on screen is redrawn only if it shows a slip and nothing in it has focus, so typing is never interrupted */
+function refreshSlipBlocks() {
+  const idle = !document.activeElement || document.activeElement === document.body || document.activeElement.tagName === 'BUTTON';
+  if (!idle) return;
+  if (ui.sheet === 'edit' && editForm && editForm.slips.length) renderSheet();
+  else if (!ui.sheet && ui.tab === 'add' && ui.addMode === 'manual' && addForm.slips.length) renderAdd();
+}
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('downloads').then((api) => { downloadsApi = api || null; }).catch(() => {});
+  window.claude.use('sample').then(async (api) => {
+    let limits = null;
+    if (api) { try { limits = await api.limits(); } catch (e) { limits = null; } }
+    if (api && limits && limits.images) { reader.api = api; reader.state = 'ready'; } else reader.state = 'off';
+    refreshSlipBlocks();
+  }).catch(() => { reader.state = 'off'; refreshSlipBlocks(); });
+} else {
+  reader.state = 'off';
+}
+
+/* Android back button: close what is open, then go to the home screen; false lets the app close */
+window.jodBack = () => {
+  if (!$('viewer').hidden) { $('viewer').hidden = true; return true; }
+  if (ui.welcome && db.welcomed) { ui.welcome = false; render(); return true; }
+  if (ui.sheet) { closeSheet(); return true; }
+  if (ui.tab !== 'home') { ui.tab = 'home'; render(); $('main').scrollTop = 0; return true; }
+  return false;
+};
+window.jodNotify = (text, tone) => toast(String(text), tone || 'error');
+
+reparseQuick();
+render();
+/* panels are redrawn often and change size with their content: re-fit the lenses after each change */
+try {
+  new MutationObserver(scheduleLenses).observe($('app'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  if (window.ResizeObserver) new ResizeObserver(scheduleLenses).observe($('app'));
+} catch (e) { /* no observers: the lenses are fitted once below */ }
+scheduleLenses();
+})();
+</script>
+</body>
+</html>

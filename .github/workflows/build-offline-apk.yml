@@ -1,0 +1,153 @@
+# สร้าง app-expense-offline.apk บน GitHub Actions ทุกครั้งที่ push เข้า branch expense-offline-apk
+# ไฟล์ที่ได้อยู่ในหน้า Releases ใต้แท็ก expense-offline-apk
+name: Build offline APK
+
+on:
+  push:
+    branches: [expense-offline-apk]
+  workflow_dispatch:
+
+env:
+  RELEASE_TAG: expense-offline-apk
+
+concurrency:
+  group: build-offline-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webtest:
+    name: Offline page checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --no-save playwright
+      - name: Build the offline page
+        run: node scripts/make-www.mjs
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Check the page with no network
+        run: node scripts/offline-test.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: offline-test-shots
+          path: offline-test-*.png
+          if-no-files-found: ignore
+
+  build:
+    name: Release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Install dependencies
+        run: |
+          npm install
+          npx expo install --check || npx expo install --fix
+      - name: Show installed versions
+        run: npm ls --depth=0 || true
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build the offline page
+        run: node scripts/make-www.mjs
+      - name: Generate android project
+        run: npx expo prebuild --platform android --clean
+        env:
+          EXPO_NO_GIT_STATUS: '1'
+      - name: Put the page into the app
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp -r www android/app/src/main/assets/www
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a --no-daemon
+      - name: Copy and inspect APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk app-expense-offline.apk
+          ls -lh app-expense-offline.apk
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)aapt2"
+          "$AAPT2" dump badging app-expense-offline.apk | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-permission|native-code|application-label):" || true
+          unzip -l app-expense-offline.apk | grep "assets/www/" | awk '{print $1, $4}'
+          unzip -l app-expense-offline.apk | grep -q "assets/www/index.html"
+          unzip -l app-expense-offline.apk | grep -q "assets/www/vendor/tesseract/eng.traineddata"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: app-expense-offline
+          path: app-expense-offline.apk
+          if-no-files-found: error
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$RELEASE_TAG" app-expense-offline.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --latest=false \
+            --title "จดรายจ่าย ออฟไลน์ APK (build $GITHUB_RUN_NUMBER)" \
+            --notes "app-expense-offline.apk สำหรับติดตั้งบน Android บิลด์จาก commit $GITHUB_SHA"
+      - name: Build the same app for the emulator check (x86_64)
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../app-emulator.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: app-emulator
+          path: app-emulator.apk
+          if-no-files-found: error
+
+  emulator:
+    name: Launch on an emulator
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch the emulator build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name app-emulator
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: sh scripts/emulator-smoke.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: emulator-shots
+          path: |
+            shot-*.png
+            ui.xml
+            pid.txt
+            logcat.txt
+          if-no-files-found: ignore
