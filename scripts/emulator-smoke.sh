@@ -3,14 +3,20 @@
 #   1. the app opens and its slip reader reads a drawn slip (the SELFTEST line the emulator build shows),
 #   2. a picture shared to the app while it is open lands in the add form and its amount is read,
 #   3. the same when the share is what starts the app,
-#   4. the gallery button opens the phone's photo picker and several pictures picked there all arrive.
+#   4. the gallery button opens the phone's photo picker and several pictures picked there all arrive,
+#   5. a share that Android repeats after restarting the app is not attached a second time.
 # Screenshots (shot-*.png) are attached to the release by the workflow. The script never fails the job.
 set -x
 PKG=com.personal.expensetracker.offline
 HERE=$(dirname "$0")
 MEDIA=content://media/external/images/media
 
-dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true; }
+pull_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true; }
+# what is on screen, as ui.xml; a system "isn't responding" dialog (a slow emulator shows them) is sent away first
+dump() {
+  pull_ui
+  if grep -q "isn't responding" ui.xml 2>/dev/null; then tap 'text="Wait"'; sleep 3; pull_ui; fi
+}
 nodes() { grep -o '<node[^>]*>' ui.xml 2>/dev/null; }
 # centre of the Nth (default first) node whose attributes match the pattern: "x y", empty when there is none
 centre() {
@@ -23,6 +29,12 @@ shot() { adb exec-out screencap -p > "$1"; }
 media_id() { adb shell content query --uri "$MEDIA" --projection _id:_display_name 2>/dev/null | grep "$1" | grep -o '_id=[0-9]*' | head -n 1 | cut -d= -f2; }
 share() { adb shell am start -n "$PKG/.MainActivity" -a android.intent.action.SEND -t image/png -d "$MEDIA/$1" --eu android.intent.extra.STREAM "$MEDIA/$1" --grant-read-uri-permission; }
 
+sleep 20   # let the freshly booted system settle
+adb shell input keyevent 82
+# three-button navigation: with gesture navigation every touch also goes through the launcher, and on a slow
+# emulator the launcher then stops responding and its dialog swallows the touches meant for the app
+adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton || true
+sleep 5
 adb install -r app-emulator.apk
 adb push "$HERE/test-slip-a.png" /sdcard/Pictures/jod-slip-a.png
 adb push "$HERE/test-slip-b.png" /sdcard/Pictures/jod-slip-b.png
@@ -65,27 +77,39 @@ fi
 
 # 4. the gallery button: the phone's photo picker, two pictures picked at once
 PICK="not run"
-N=0
-while [ "$N" -lt 4 ]; do
+GALLERY='เลือกรูปสลิปจากแกลเลอรี|text="เลือกรูปเพิ่ม"|text="เลือกจากแกลเลอรี"'
+N=0; P=""
+while [ "$N" -lt 6 ]; do
   dump
-  P=$(centre 'เลือกรูปสลิปจากแกลเลอรี|text="เลือกรูปเพิ่ม"|text="เลือกจากแกลเลอรี"')
-  Y=$(echo "$P" | awk '{print $2}')
-  if [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 2150 ]; then break; fi
-  adb shell input swipe 540 1700 540 900 400; sleep 2; N=$((N + 1)); P=""
+  P=$(centre "$GALLERY"); Y=$(echo "$P" | awk '{print $2}')
+  echo "gallery button at '$P' after $N swipes"
+  if [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 1850 ]; then break; fi
+  if [ -n "$P" ] && [ "$Y" -ge 1850 ]; then adb shell input swipe 540 1400 540 1000 1200; else adb shell input swipe 540 1500 540 600 1200; fi
+  sleep 3
+  [ "$N" -lt 2 ] && shot "shot-5a-after-swipe-$N.png"
+  N=$((N + 1)); P=""
 done
-# highest slip number on screen (the remove button of slip N says so), looking at the whole form
+OPENED=""
+if [ -n "$P" ]; then
+  adb shell input tap $P; OPENED="tap at $P"
+else
+  # no luck with touch: move the keyboard focus to the button and press enter
+  K=0
+  while [ "$K" -lt 45 ]; do
+    adb shell input keyevent 61; K=$((K + 1))
+    dump
+    if nodes | grep -E "$GALLERY" | grep -q 'focused="true"'; then adb shell input keyevent 66; OPENED="keyboard, $K tab keys"; break; fi
+  done
+fi
+echo "gallery button opened by: $OPENED"
+# highest slip number in the form (the remove button of slip N says so; the dump holds off-screen parts too)
 slips_seen() {
   MAX=0
-  adb shell input swipe 540 700 540 1900 300; sleep 1; adb shell input swipe 540 700 540 1900 300; sleep 1
-  for STEP in 1 2 3 4 5; do
-    dump
-    for K in $(nodes | grep -oE 'เอาสลิปที่ [0-9]+ ออก' | grep -oE '[0-9]+'); do [ "$K" -gt "$MAX" ] && MAX=$K; done
-    adb shell input swipe 540 1700 540 1100 300; sleep 1
-  done
+  dump
+  for K in $(nodes | grep -oE 'เอาสลิปที่ [0-9]+ ออก' | grep -oE '[0-9]+'); do [ "$K" -gt "$MAX" ] && MAX=$K; done
   echo "$MAX"
 }
-if [ -n "$P" ]; then
-  adb shell input tap $P
+if [ -n "$OPENED" ]; then
   sleep 6
   dump; cp ui.xml ui-picker.xml
   shot shot-5-photo-picker.png
@@ -93,10 +117,13 @@ if [ -n "$P" ]; then
   THUMB='resource-id="[^"]*icon_thumbnail"'
   COUNT=$(nodes | grep -cE "$THUMB")
   if [ "$COUNT" -eq 0 ]; then THUMB='content-desc="[^"]*taken[^"]*"'; COUNT=$(nodes | grep -cE "$THUMB"); fi
-  tap "$THUMB" 1; sleep 2
-  dump; tap "$THUMB" 2; sleep 2
-  dump; shot shot-6-two-picked.png
-  tap 'resource-id="[^"]*button_add[^"]*"|text="(Add|ADD|Done)[^"]*"' || true
+  echo "picker: $COUNT thumbnails by '$THUMB'"
+  nodes | grep -E "$THUMB" | head -n 3
+  tap "$THUMB" 1 || adb shell input tap 180 900; sleep 2
+  dump; tap "$THUMB" 2 || adb shell input tap 540 900; sleep 2
+  dump; cp ui.xml ui-picked.xml; shot shot-6-two-picked.png
+  nodes | grep -iE 'text="[^"]*(add|done|select)[^"]*"' | head -n 5
+  tap 'resource-id="[^"]*button_add[^"]*"|text="(Add|ADD|Done)[^"]*"' || adb shell input tap 900 2270
   sleep 50
   shot shot-7-after-picker.png
   AFTER=$(slips_seen)
@@ -104,7 +131,22 @@ if [ -n "$P" ]; then
   WANT=2; case "$COLD" in ok*) WANT=3 ;; esac
   if [ "$AFTER" -ge "$WANT" ]; then PICK="ok: two pictures picked in one go, both arrived ($AFTER slips in the form)"; else PICK="FAILED or not automated: thumbnails seen=$COUNT, slips in the form=$AFTER (wanted $WANT), top=$TOP"; fi
 else
-  PICK="not run: the gallery button was not found on screen"
+  PICK="not run: the gallery button could not be reached"
+fi
+
+# 5. Android hands a share over again when it restarts an app that a share had started: the repeat must not attach
+#    the slip a second time, while sharing the same slip again with the app open must still work
+AGAIN="not run"
+if [ -n "$B" ]; then
+  adb shell am force-stop "$PKG"
+  sleep 2
+  share "$B"
+  sleep 45
+  shot shot-8-repeated-share.png
+  REPEAT=$(slips_seen); cp ui.xml ui-repeat.xml
+  share "$B"
+  if wait_for 'text="500"|อ่านยอดได้ ฿500' 24; then LATER=1; else LATER=0; fi
+  if [ "$REPEAT" -eq 0 ] && [ "$LATER" -eq 1 ]; then AGAIN="ok: the repeat at start attached nothing, the same slip shared with the app open was attached"; else AGAIN="FAILED: slips after the repeat at start=$REPEAT (want 0), attached when shared again while open=$LATER (want 1)"; fi
 fi
 
 adb shell pidof "$PKG" > pid.txt || echo "app is not running" > pid.txt
@@ -115,11 +157,13 @@ echo "--- slip reader self-check: $SELF"
 echo "--- share while open: $WARM"
 echo "--- share at start: $COLD"
 echo "--- photo picker: $PICK"
+echo "--- repeated share: $AGAIN"
 echo "--- media ids: a=$A b=$B"
 echo "--- texts on the home screen:"; grep -o 'text="[^"]\{1,60\}"' ui-home.xml 2>/dev/null | head -n 12
 echo "--- texts after the share while open:"; grep -o 'text="[^"]\{1,70\}"' ui-warm.xml 2>/dev/null | head -n 40
 echo "--- texts after the share at start:"; grep -o 'text="[^"]\{1,70\}"' ui-cold.xml 2>/dev/null | head -n 40
 echo "--- photo picker nodes:"; grep -o '<node[^>]*>' ui-picker.xml 2>/dev/null | grep -oE '(text|resource-id|content-desc)="[^"]{1,80}"' | sort | uniq -c | sort -rn | head -n 40
 echo "--- texts after the picker:"; grep -o 'text="[^"]\{1,70\}"' ui-after-picker.xml 2>/dev/null | head -n 40
+echo "--- texts after the repeated share at start:"; grep -o 'text="[^"]\{1,70\}"' ui-repeat.xml 2>/dev/null | head -n 14
 echo "--- page and app messages:"; grep -iE "chromium|ReactNativeJS|FATAL|AndroidRuntime" logcat.txt | tail -n 30
 exit 0
