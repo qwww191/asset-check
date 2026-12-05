@@ -88,6 +88,11 @@ jobs:
           unzip -l app-expense-offline.apk | grep "assets/www/" | awk '{print $1, $4}'
           unzip -l app-expense-offline.apk | grep -q "assets/www/index.html"
           unzip -l app-expense-offline.apk | grep -q "assets/www/vendor/tesseract/pack-model.js"
+          # other apps can share pictures to this one: both share actions must be in the manifest
+          "$AAPT2" dump xmltree app-expense-offline.apk --file AndroidManifest.xml > manifest.txt
+          grep -E "android.intent.action.SEND|image/|share_into|launchMode" manifest.txt || true
+          grep -q 'android.intent.action.SEND"' manifest.txt
+          grep -q "android.intent.action.SEND_MULTIPLE" manifest.txt
       - uses: actions/upload-artifact@v6
         with:
           name: app-expense-offline
@@ -109,7 +114,7 @@ jobs:
         working-directory: android
         run: |
           # this copy reads a test slip when it starts and shows the outcome, so the emulator run checks the slip reader
-          sed -i "s/window.JOD_APP = { vendor: 'vendor\/' };/window.JOD_APP = { vendor: 'vendor\/', selftest: true };/" app/src/main/assets/www/index.html
+          sed -i "s/window.JOD_APP = {/window.JOD_APP = { selftest: true,/" app/src/main/assets/www/index.html
           grep -q "selftest: true" app/src/main/assets/www/index.html
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ../app-emulator.apk

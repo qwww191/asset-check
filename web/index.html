@@ -1402,8 +1402,8 @@ function slipFieldHtml(f, scope) {
   return `<div class="field"><span class="label">รูปสลิป (ไม่แนบก็ได้ แนบได้หลายรูป แอปรวมยอดให้)</span>
     ${more ? `<div class="slip-list">${f.slips.map((x, i) => slipRowHtml(x, i, scope)).join('')}</div>` : ''}
     <div id="${scope}-slip-sum" class="stack" ${sum ? '' : 'hidden'}>${sum}</div>
-    ${f.slips.length >= MAX_SLIPS ? `<p class="help">แนบได้สูงสุด ${MAX_SLIPS} รูปต่อรายการ</p>` : `<div class="chips"><label class="btn secondary small file-btn">${icon('camera')}${more ? 'ถ่ายเพิ่ม' : 'ถ่ายรูป'}<input type="file" accept="image/*" capture="environment" data-file="slip" data-scope="${scope}" aria-label="ถ่ายรูปสลิป"></label><label class="btn secondary small file-btn">${icon('images')}${more ? 'เลือกรูปเพิ่ม' : 'เลือกจากแกลเลอรี'}<input type="file" accept="image/*" multiple data-file="slip" data-scope="${scope}" aria-label="เลือกรูปสลิปจากแกลเลอรี เลือกได้หลายรูป"></label></div>`}
-    ${more ? '' : '<p class="help">เลือกจากแกลเลอรีได้ครั้งละหลายรูป แอปอ่านยอดของแต่ละสลิปในเครื่องแล้วรวมให้</p>'}
+    ${f.slips.length >= MAX_SLIPS ? `<p class="help">แนบได้สูงสุด ${MAX_SLIPS} รูปต่อรายการ</p>` : `<div class="chips"><label class="btn secondary small file-btn">${icon('camera')}${more ? 'ถ่ายเพิ่ม' : 'ถ่ายรูป'}<input type="file" accept="image/*" capture="environment" data-file="slip" data-scope="${scope}" aria-label="ถ่ายรูปสลิป"></label>${APP_PICKER ? `<button type="button" class="btn secondary small" data-act="pick-slips" data-scope="${scope}" aria-label="เลือกรูปสลิปจากแกลเลอรี เลือกได้หลายรูป">${icon('images')}${more ? 'เลือกรูปเพิ่ม' : 'เลือกจากแกลเลอรี'}</button>` : `<label class="btn secondary small file-btn">${icon('images')}${more ? 'เลือกรูปเพิ่ม' : 'เลือกจากแกลเลอรี'}<input type="file" accept="image/*" multiple data-file="slip" data-scope="${scope}" aria-label="เลือกรูปสลิปจากแกลเลอรี เลือกได้หลายรูป"></label>`}</div>`}
+    ${more ? '' : `<p class="help">เลือกจากแกลเลอรีได้ครั้งละหลายรูป แอปอ่านยอดของแต่ละสลิปในเครื่องแล้วรวมให้${APP_PICKER ? ' หรือกดแชร์สลิปจากแอปธนาคารแล้วเลือก จดรายจ่าย ได้เลย' : ''}</p>`}
   </div>`;
 }
 /** after typing in an amount box: update the parts that depend on it without redrawing the form (the caret stays put) */
@@ -1533,6 +1533,37 @@ async function addSlipFiles(scope, files) {
   if (msg) rerenderFormKeepFocus(scope);
 }
 const formOf = (scope) => (scope === 'edit' ? editForm : addForm);
+/* In the app, pictures come through the app itself: its photo picker (several at once), or another app's share
+   sheet (a bank app's slip). Each arrives as a data URL through window.jodImage, one call per picture. */
+const APP_PICKER = !!(APP && APP.picker && window.ReactNativeWebView);
+let handover = Promise.resolve(), handScope = 'add';
+function showFormForShared() {
+  if (!$('viewer').hidden) $('viewer').hidden = true;
+  if (ui.welcome) {
+    if (!db.welcomed) {   // the very first open came from a share: start an empty book instead of the sample one
+      db.transactions = []; db.budgets = []; db.seq.t = 0; db.seq.b = 0; db.sample = false; addForm = blankForm();
+      db.welcomed = true; saveDb();
+    }
+    ui.welcome = false;
+  }
+  if (ui.sheet === 'edit' && editForm) { render(); return 'edit'; }   // an entry is being edited: the slip is for it
+  if (ui.sheet) closeSheet();
+  ui.tab = 'add'; ui.addMode = 'manual'; ui.addError = '';
+  render(); $('main').scrollTop = 0;
+  return 'add';
+}
+window.jodImage = (m) => {
+  if (!m || typeof m.data !== 'string' || m.data.slice(0, 11) !== 'data:image/') return false;
+  handover = handover.then(async () => {
+    if (!m.shared) handScope = m.scope === 'edit' ? 'edit' : 'add';
+    else if (m.first || !formOf(handScope)) {
+      handScope = showFormForShared();
+      toast(m.total > 1 ? `รับสลิปที่แชร์มา ${m.total} รูป กำลังอ่านยอด` : 'รับสลิปที่แชร์มาแล้ว กำลังอ่านยอด', 'info');
+    }
+    await addSlipFiles(handScope, [m.data]);
+  }).catch(() => {});
+  return true;
+};
 function validateForm(f) {
   const amount = toAmount(f.amountText);
   if (amount === null) return { error: 'ใส่ยอดเงินที่มากกว่า 0 ก่อน' };
@@ -1660,7 +1691,7 @@ function renderSettings() {
   <div class="card"><h2>ข้อมูลตัวอย่าง</h2>
     <div class="chips"><button type="button" class="btn secondary small" data-act="clear-sample">ล้างรายการทั้งหมด</button><button type="button" class="btn ghost small" data-act="reload-sample">${icon('refresh')}โหลดข้อมูลตัวอย่างใหม่</button></div></div>
 
-  <div class="card"><div class="brand">${logoSvg(48)}<div><h2>จดรายจ่าย</h2><span class="cap">${APP ? 'รุ่น 1.0.0 ทำงานในเครื่อง ไม่ต่ออินเทอร์เน็ต' : 'เว็บตัวอย่างก่อนทำเป็นแอป Android'}</span></div></div>
+  <div class="card"><div class="brand">${logoSvg(48)}<div><h2>จดรายจ่าย</h2><span class="cap">${APP ? 'รุ่น 1.1.0 ทำงานในเครื่อง ไม่ต่ออินเทอร์เน็ต' : 'เว็บตัวอย่างก่อนทำเป็นแอป Android'}</span></div></div>
     <p class="help">${APP ? 'ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น ถ้าลบแอปหรือล้างข้อมูลแอป ข้อมูลจะหายไปด้วย ควรสำรองข้อมูลเป็นระยะ' : `ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น${storageOk ? '' : ' (เบราว์เซอร์นี้ไม่ให้บันทึก ข้อมูลจะหายเมื่อปิดหน้า)'} แอป Android จริงจะเก็บในเครื่อง`} ตัวอ่านสลิปคือ Tesseract (สัญญาอนุญาต Apache 2.0)</p>
     <div><button type="button" class="btn secondary small" data-act="show-welcome">ดูหน้าต้อนรับอีกครั้ง</button></div></div>`;
 }
@@ -1705,7 +1736,7 @@ function renderSheet() {
 /* ---------- files ---------- */
 function readImage(file) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+    const reader = typeof file === 'string' ? {} : new FileReader();
     reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่ได้ ลองเลือกรูปอื่น'));
     reader.onload = () => {
       const img = new Image();
@@ -1720,7 +1751,7 @@ function readImage(file) {
       };
       img.src = reader.result;
     };
-    reader.readAsDataURL(file);
+    if (typeof file === 'string') { reader.result = file; reader.onload(); } else reader.readAsDataURL(file);
   });
 }
 async function saveFile(filename, text) {
@@ -1775,6 +1806,12 @@ const actions = {
     ui.tab = 'add'; ui.addMode = 'manual'; ui.addError = ''; render(); $('main').scrollTop = 0;
   },
   'toast-action'() { const run = toastRun; toastRun = null; clearTimeout(toastTimer); $('toast').hidden = true; if (run) run(); },
+  'pick-slips'(d) {
+    const f = formOf(d.scope);
+    if (!f) return;
+    const room = MAX_SLIPS - f.slips.length;
+    if (room > 0) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'pick-images', scope: d.scope, limit: room }));
+  },
   'welcome-go'(d) {
     if (d.keep === '0') { db.transactions = []; db.budgets = []; db.seq.t = 0; db.seq.b = 0; db.sample = false; addForm = blankForm(); }   // the sample budget goes with the sample entries
     db.welcomed = true; saveDb(); ui.welcome = false; ui.tab = 'home'; render(); $('main').scrollTop = 0;
@@ -2068,13 +2105,14 @@ if (APP && APP.selftest) {
     try { const r = await readOffline(c.toDataURL('image/jpeg', 0.8)); out = `read ${r.amount}`; } catch (e) { out = `failed: ${(e && (e.message || e.type)) || e} | ${engine.error}`; }
     const box = document.createElement('div');
     box.textContent = `SELFTEST ${out}`;
-    box.style.cssText = 'position:fixed;left:0;right:0;top:45%;z-index:99;padding:14px;background:#fff;color:#000;font:16px sans-serif;text-align:center';
+    box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;padding:4px;background:#fff;color:#000;font:12px sans-serif;text-align:center';
     document.body.appendChild(box);
   })();
 }
 
 reparseQuick();
 render();
+if (window.ReactNativeWebView) { try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'ready' })); } catch (e) { /* the app waits for its own load event too */ } }
 /* panels are redrawn often and change size with their content: re-fit the lenses after each change */
 try {
   new MutationObserver(scheduleLenses).observe($('app'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });

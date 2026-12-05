@@ -19,7 +19,8 @@ const swap = (from, to) => {
   html = html.split(from).join(to);
 };
 swap('https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.6.1/css/ionicons.min.css', 'vendor/ionicons/css/ionicons.min.css');
-swap('<script>\n(async () => {', "<script>window.JOD_APP = { vendor: 'vendor/' };</script>\n<script>\n(async () => {");
+swap('<script>\n(async () => {', "<script>window.JOD_APP = { vendor: 'vendor/', picker: true };</script>\n<script>\n(async () => {");
+swap('<title>จดรายจ่าย ตัวอย่างเว็บแอป</title>', '<title>จดรายจ่าย</title>');
 swap('ในเบราว์เซอร์นี้เอง', 'ในเครื่องนี้เอง');
 html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>\n?/, '');
 if (html.includes('fonts.googleapis.com')) throw new Error('the web font link is still in the page');
