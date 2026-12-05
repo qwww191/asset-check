@@ -30,6 +30,10 @@ share() { adb shell am start -n "$PKG/.MainActivity" -a android.intent.action.SE
 
 sleep 20   # let the freshly booted system settle
 adb shell input keyevent 82
+# three-button navigation: with gesture navigation every touch also goes through the launcher, and on a slow
+# emulator the launcher then stops responding and its dialog swallows the touches meant for the app
+adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton || true
+sleep 5
 adb install -r app-emulator.apk
 adb push "$HERE/test-slip-a.png" /sdcard/Pictures/jod-slip-a.png
 adb push "$HERE/test-slip-b.png" /sdcard/Pictures/jod-slip-b.png
@@ -73,36 +77,38 @@ fi
 # 4. the gallery button: the phone's photo picker, two pictures picked at once
 PICK="not run"
 GALLERY='เลือกรูปสลิปจากแกลเลอรี|text="เลือกรูปเพิ่ม"|text="เลือกจากแกลเลอรี"'
-on_screen() { P=$(centre "$GALLERY"); Y=$(echo "$P" | awk '{print $2}'); [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 1900 ]; }
-N=0; HOW=""
-while [ "$N" -lt 9 ]; do
+N=0; P=""
+while [ "$N" -lt 6 ]; do
   dump
-  if on_screen; then break; fi
-  P=""
-  case "$N" in
-    0|1|2) HOW="swipe"; adb shell input swipe 540 1500 540 500 700 ;;
-    3) HOW="page down"; adb shell input tap 540 300; adb shell input keyevent 93; adb shell input keyevent 93 ;;
-    *) HOW="tab keys"; for K in 1 2 3 4 5 6; do adb shell input keyevent 61; done ;;
-  esac
-  sleep 2
-  [ "$N" -eq 0 ] && shot shot-5a-after-first-swipe.png
-  N=$((N + 1))
+  P=$(centre "$GALLERY"); Y=$(echo "$P" | awk '{print $2}')
+  echo "gallery button at '$P' after $N swipes"
+  if [ -n "$P" ] && [ "$Y" -gt 250 ] && [ "$Y" -lt 1850 ]; then break; fi
+  if [ -n "$P" ] && [ "$Y" -ge 1850 ]; then adb shell input swipe 540 1400 540 1000 1200; else adb shell input swipe 540 1500 540 600 1200; fi
+  sleep 3
+  [ "$N" -lt 2 ] && shot "shot-5a-after-swipe-$N.png"
+  N=$((N + 1)); P=""
 done
-echo "gallery button: found at '$P' after $N moves (last move: $HOW)"
-nodes | grep -E "$GALLERY" | head -n 3
-# highest slip number on screen (the remove button of slip N says so), looking at the whole form
+OPENED=""
+if [ -n "$P" ]; then
+  adb shell input tap $P; OPENED="tap at $P"
+else
+  # no luck with touch: move the keyboard focus to the button and press enter
+  K=0
+  while [ "$K" -lt 45 ]; do
+    adb shell input keyevent 61; K=$((K + 1))
+    dump
+    if nodes | grep -E "$GALLERY" | grep -q 'focused="true"'; then adb shell input keyevent 66; OPENED="keyboard, $K tab keys"; break; fi
+  done
+fi
+echo "gallery button opened by: $OPENED"
+# highest slip number in the form (the remove button of slip N says so; the dump holds off-screen parts too)
 slips_seen() {
   MAX=0
-  adb shell input swipe 540 700 540 1900 300; sleep 1; adb shell input swipe 540 700 540 1900 300; sleep 1
-  for STEP in 1 2 3 4 5; do
-    dump
-    for K in $(nodes | grep -oE 'เอาสลิปที่ [0-9]+ ออก' | grep -oE '[0-9]+'); do [ "$K" -gt "$MAX" ] && MAX=$K; done
-    adb shell input swipe 540 1700 540 1100 300; sleep 1
-  done
+  dump
+  for K in $(nodes | grep -oE 'เอาสลิปที่ [0-9]+ ออก' | grep -oE '[0-9]+'); do [ "$K" -gt "$MAX" ] && MAX=$K; done
   echo "$MAX"
 }
-if [ -n "$P" ]; then
-  adb shell input tap $P
+if [ -n "$OPENED" ]; then
   sleep 6
   dump; cp ui.xml ui-picker.xml
   shot shot-5-photo-picker.png
@@ -124,7 +130,7 @@ if [ -n "$P" ]; then
   WANT=2; case "$COLD" in ok*) WANT=3 ;; esac
   if [ "$AFTER" -ge "$WANT" ]; then PICK="ok: two pictures picked in one go, both arrived ($AFTER slips in the form)"; else PICK="FAILED or not automated: thumbnails seen=$COUNT, slips in the form=$AFTER (wanted $WANT), top=$TOP"; fi
 else
-  PICK="not run: the gallery button was not found on screen"
+  PICK="not run: the gallery button could not be reached"
 fi
 
 adb shell pidof "$PKG" > pid.txt || echo "app is not running" > pid.txt
