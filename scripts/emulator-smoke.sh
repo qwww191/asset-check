@@ -4,10 +4,16 @@ set -x
 PKG=com.personal.expensetracker.offline
 adb install -r app-emulator.apk
 adb shell am start -n "$PKG/.MainActivity"
-sleep 75   # the emulator build reads a test slip on start and shows the outcome on screen
+# the emulator build reads a test slip on start and shows the outcome on screen: wait for that line, up to 4 minutes
+sleep 30
+N=0
+while [ "$N" -lt 14 ]; do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
+  grep -q 'SELFTEST' ui.xml 2>/dev/null && break
+  N=$((N + 1)); sleep 15
+done
 adb exec-out screencap -p > shot-1-first-screen.png
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
 B=$(grep -o 'text="ดูข้อมูลตัวอย่างก่อน"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' ui.xml 2>/dev/null | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | head -n 1)
 if [ -n "$B" ]; then
   set -- $(echo "$B" | tr -c '0-9' ' ')

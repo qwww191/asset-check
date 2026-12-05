@@ -1265,7 +1265,7 @@ function appWorkerShim(channelName) {
     }
     return realFetch ? realFetch(input, init) : Promise.reject(new TypeError('no network in the app'));
   };
-  try { var ch = new BroadcastChannel(channelName); ch.postMessage({ ok: typeof self.TesseractCoreWASM !== 'undefined', error: 'engine core missing' }); ch.close(); } catch (e) { /* no channel */ }
+  try { var ch = new BroadcastChannel(channelName); ch.postMessage({ ok: typeof self.TesseractCore !== 'undefined' || typeof self.TesseractCoreWASM !== 'undefined' }); ch.close(); } catch (e) { /* no channel */ }
 }
 async function buildAppWorkerUrl(channelName) {
   const dir = `${APP.vendor}tesseract/`;
